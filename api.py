@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from src import config, embedder, generator, ingestor, reranker, retriever, vector_store
+from src import config, embedder, generator, ingestor, llm_ollama, reranker, retriever, vector_store
 
 WEB_DIR = config.ROOT_DIR / "web"
 
@@ -54,6 +54,8 @@ app = FastAPI(title="Internal Document Lookup", version="1.0", lifespan=lifespan
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     top_k: int | None = Field(default=None, ge=1, le=20)
+    # Model viết câu trả lời, chọn trên web: "gemini" hoặc "ollama/<tên model>". Bỏ trống = theo .env.
+    model: str | None = Field(default=None, max_length=100)
 
 
 class Source(BaseModel):
@@ -86,6 +88,28 @@ def _round(value: float | None) -> float | None:
     return None if value is None else round(value, 3)
 
 
+def _default_model() -> str:
+    """Lựa chọn mặc định của nút chọn model, lấy theo .env."""
+    return f"ollama/{config.OLLAMA_MODEL}" if config.LLM_PROVIDER == "ollama" else "gemini"
+
+
+def _model_choices() -> list[dict]:
+    """Danh sách cho nút chọn model: Gemini (online) + các model Ollama trong OLLAMA_MODELS (offline)."""
+    installed = llm_ollama.installed_models()
+    choices = [{"id": "gemini", "label": f"{config.GEMINI_MODEL} (online)", "offline": False, "available": True}]
+    for name in config.OLLAMA_MODELS:
+        choices.append({"id": f"ollama/{name}", "label": f"{name} (offline, chạy trên máy)",
+                        "offline": True, "available": name in installed})
+    return choices
+
+
+def _check_model(model: str | None) -> None:
+    """Chỉ nhận model có trong danh sách, tránh web gửi tên model lạ."""
+    allowed = {"gemini"} | {f"ollama/{m}" for m in config.OLLAMA_MODELS} | {_default_model()}
+    if model is not None and model not in allowed:
+        raise HTTPException(status_code=400, detail=f"Model không hợp lệ: {model}")
+
+
 @app.get("/api/status")
 def read_status() -> dict:
     documents = sorted(
@@ -96,13 +120,16 @@ def read_status() -> dict:
     return {
         "chunks": vector_store.count(),
         "documents": documents,
-        "model": config.GEMINI_MODEL,
+        "model": f"ollama/{config.OLLAMA_MODEL}" if config.LLM_PROVIDER == "ollama" else config.GEMINI_MODEL,
+        "llm_provider": config.LLM_PROVIDER,
         "embedding_model": config.EMBEDDING_MODEL,
         "device": embedder.describe_device(),
         "top_k": config.TOP_K,
         "reranker": config.RERANK_MODEL if config.RERANK_ENABLED else None,
-        "fallback_models": config.GEMINI_FALLBACK_MODELS,
+        "fallback_models": config.GEMINI_FALLBACK_MODELS if config.LLM_PROVIDER == "gemini" else [],
         "answer_cache": config.ANSWER_CACHE_ENABLED,
+        "model_choices": _model_choices(),
+        "default_model": _default_model(),
     }
 
 
@@ -165,6 +192,7 @@ async def upload_document(file: UploadFile = File(...)):
 # the blocking embedding / HTTP calls never freeze the event loop.
 @app.post("/api/ask", response_model=AskResponse)
 def ask(request: AskRequest) -> AskResponse:
+    _check_model(request.model)
     if vector_store.count() == 0:
         raise HTTPException(
             status_code=409,
@@ -178,7 +206,7 @@ def ask(request: AskRequest) -> AskResponse:
 
     info: dict = {}
     try:
-        answer = generator.generate_answer(request.question, chunks, info=info)
+        answer = generator.generate_answer(request.question, chunks, info=info, llm=request.model)
     except Exception as exc:
         # Catch EVERYTHING. An SDK exception escaping the endpoint kills the
         # connection, and the browser can only report "server unreachable" —
@@ -228,6 +256,7 @@ def ask_stream(request: AskRequest):
     Retrieval isn't streamed — it's 200-500ms, not worth it. Generation is where
     the 7-15s wait lives, so that's the part the frontend actually needs live.
     """
+    _check_model(request.model)
     if vector_store.count() == 0:
         raise HTTPException(
             status_code=409,
@@ -261,7 +290,7 @@ def ask_stream(request: AskRequest):
 
         info: dict = {}
         try:
-            for piece in generator.generate_answer_stream(request.question, chunks, info=info):
+            for piece in generator.generate_answer_stream(request.question, chunks, info=info, llm=request.model):
                 yield json.dumps({"type": "answer_chunk", "text": piece}, ensure_ascii=False) + "\n"
         except Exception as exc:
             yield json.dumps({

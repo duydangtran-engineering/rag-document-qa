@@ -229,6 +229,15 @@
     align-items: center;
   }
 
+  .options select {
+    font: inherit;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+  }
+
   .empty { color: var(--muted); text-align: center; padding: 60px 20px; }
   .empty h2 { font-size: 16px; color: var(--text); margin: 0 0 8px; }
 
@@ -317,6 +326,7 @@
     <button id="send">Gửi</button>
   </div>
   <div class="options">
+    <label>Model trả lời: <select id="modelSelect"></select></label>
     <label><input type="checkbox" id="debug"> Hiện nội dung đoạn được trích</label>
     <span id="docs"></span>
   </div>
@@ -448,14 +458,44 @@ async function loadStatus() {
     status.append(
       el("span", "pill", data.chunks + " chunk"),
       el("span", null, data.documents.length + " tài liệu"),
-      el("span", null, data.model),
       el("span", null, data.device)
     );
+    fillModelSelect(data.model_choices || [], data.default_model);
     document.getElementById("docs").textContent = data.documents.join(" · ");
   } catch (err) {
     document.getElementById("status").textContent = "Không kết nối được máy chủ";
   }
 }
+
+// Nút chọn model: Gemini (online) hoặc model Ollama chạy trên máy (offline).
+// Lựa chọn được nhớ trong trình duyệt để lần sau mở web không phải chọn lại.
+const modelSelect = document.getElementById("modelSelect");
+const MODEL_KEY = "rag-model";
+
+function fillModelSelect(choices, defaultId) {
+  let saved = null;
+  try { saved = localStorage.getItem(MODEL_KEY); } catch (e) {}
+  const current = modelSelect.value || saved;
+  modelSelect.innerHTML = "";
+  for (const c of choices) {
+    const opt = document.createElement("option");
+    opt.value = c.id;
+    opt.textContent = c.available ? c.label : c.label + " – chưa tải về";
+    opt.disabled = !c.available;
+    modelSelect.append(opt);
+  }
+  const usable = (id) => choices.some((c) => c.id === id && c.available);
+  if (usable(current)) modelSelect.value = current;
+  else if (usable(defaultId)) modelSelect.value = defaultId;
+  else {
+    const first = choices.find((c) => c.available);
+    if (first) modelSelect.value = first.id;
+  }
+}
+
+modelSelect.addEventListener("change", () => {
+  try { localStorage.setItem(MODEL_KEY, modelSelect.value); } catch (e) {}
+});
 
 function addUser(text) {
   document.getElementById("empty")?.remove();
@@ -631,7 +671,7 @@ async function send() {
     const res = await fetch("/api/ask/stream", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, model: modelSelect.value || null }),
       signal: controller.signal
     });
 

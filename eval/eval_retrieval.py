@@ -5,6 +5,7 @@ Chạy từ thư mục gốc project (đã activate .venv):
     python eval/eval_retrieval.py --show-fail    # in chi tiết các câu truy hồi sai
     python eval/eval_retrieval.py --no-rerank    # tắt reranker để so sánh trước/sau
     python eval/eval_retrieval.py --k 8          # thử TOP_K khác mà không sửa .env
+    python eval/eval_retrieval.py --no-hybrid    # tắt tìm kiếm từ khoá BM25 để so sánh
 
 Đo 3 tầng:
   1. CHỈ VECTOR      : tìm kiếm embedding thuần trên câu hỏi gốc (mốc so sánh).
@@ -63,13 +64,18 @@ def main() -> None:
     parser.add_argument("--set", default=str(EVAL_DIR / "eval_set.json"))
     parser.add_argument("--k", type=int, default=None, help="Ghi đè TOP_K")
     parser.add_argument("--no-rerank", action="store_true", help="Tắt reranker")
+    parser.add_argument("--no-hybrid", action="store_true", help="Tắt BM25, chỉ dùng vector")
     parser.add_argument("--show-fail", action="store_true")
+    parser.add_argument("--json-out", default=None, help="Ghi kết quả ra đúng file này (dùng cho run_compare.py)")
+    parser.add_argument("--tag", default=None, help="Nhãn cấu hình, ghi vào file kết quả")
     args = parser.parse_args()
 
     if args.k:
         config.TOP_K = args.k
     if args.no_rerank:
         config.RERANK_ENABLED = False
+    if args.no_hybrid:
+        config.HYBRID_ENABLED = False
     k = config.TOP_K
     rerank_on = config.RERANK_ENABLED
 
@@ -77,7 +83,11 @@ def main() -> None:
     total_chunks = vector_store.count()
     print(f"DB: {total_chunks} chunk | TOP_K={k} | MAX_DISTANCE={config.MAX_DISTANCE} | "
           f"NEIGHBOR_WINDOW={config.NEIGHBOR_WINDOW} | thiết bị: {embedder.describe_device()}")
-    print(f"Rerank: {config.RERANK_MODEL if rerank_on else 'TẮT'}")
+    print(f"Embedding: {config.EMBEDDING_MODEL} | chunk: {config.CHUNK_MODE} {config.CHUNK_SIZE}/{config.CHUNK_OVERLAP} | "
+          f"làm sạch PDF: {'BẬT' if config.CLEAN_LOADER else 'TẮT'} | viết tắt: {'BẬT' if config.QUERY_EXPANSION else 'TẮT'} | "
+          f"tách câu: {'BẬT' if config.SPLIT_QUESTIONS else 'TẮT'}")
+    print(f"Rerank: {config.RERANK_MODEL if rerank_on else 'TẮT'} | "
+          f"Tìm kiếm kết hợp BM25: {'BẬT' if config.HYBRID_ENABLED else 'TẮT'}")
 
     # Nạp model + chạy nháp 1 lần để thời gian đo không tính lúc khởi tạo GPU.
     embedder.get_model()
@@ -103,7 +113,7 @@ def main() -> None:
         final_texts = [norm(c.text) for c in final]
 
         row = {
-            "id": q["id"], "type": q["type"], "question": question,
+            "id": q["id"], "type": q["type"], "source": q.get("source"), "question": question,
             "top1_sim": round(1 - vec[0]["distance"], 3) if vec else None,
             "top1_rerank": round(ranked[0]["rerank_score"], 3)
                            if ranked and "rerank_score" in ranked[0] else None,
@@ -113,6 +123,16 @@ def main() -> None:
         }
         if gold:
             row["vec_rank"] = groups_rank(gold, vec_texts)
+            # Danh sách ứng viên đưa cho reranker: chỉ vector so với vector + BM25.
+            expanded = retriever.prepare_query(question)
+            pool_v = retriever.candidates(expanded, config.RERANK_CANDIDATES, hybrid=False)
+            pool_h = retriever.candidates(expanded, config.RERANK_CANDIDATES, hybrid=True)
+            row["pool_vec"] = groups_rank(gold, [norm(h["text"]) for h in pool_v])
+            row["pool_hyb"] = groups_rank(gold, [norm(h["text"]) for h in pool_h])
+            via = {}
+            for h in pool_h:
+                via[h.get("via", "vector")] = via.get(h.get("via", "vector"), 0) + 1
+            row["pool_via"] = via
             row["rank"] = groups_rank(gold, ranked_texts)
             row["ctx_hit"] = groups_rank(gold, final_texts) is not None
             if q.get("source"):
@@ -151,6 +171,17 @@ def main() -> None:
     print(f"Thời gian truy hồi  : TB {statistics.mean(r['retrieval_ms'] for r in rows):.0f} ms, "
           f"max {max(r['retrieval_ms'] for r in rows)} ms")
 
+    with_pool = [r for r in scored if "pool_vec" in r]
+    if with_pool:
+        in_v = sum(1 for r in with_pool if r["pool_vec"])
+        in_h = sum(1 for r in with_pool if r["pool_hyb"])
+        rescued = [r["id"] for r in with_pool if not r["pool_vec"] and r["pool_hyb"]]
+        lost = [r["id"] for r in with_pool if r["pool_vec"] and not r["pool_hyb"]]
+        print(f"\nDanh sách {config.RERANK_CANDIDATES} ứng viên đưa cho reranker (đáp án có trong đó không?):")
+        print(f"   chỉ vector : {pct(in_v, len(with_pool))}")
+        print(f"   vector+BM25: {pct(in_h, len(with_pool))}   <- BM25 cứu thêm: {rescued or 'không'}; "
+              f"làm mất: {lost or 'không'}")
+
     print("\n=== THEO LOẠI CÂU HỎI ===")
     for t in sorted({r["type"] for r in scored}):
         rs = [r for r in scored if r["type"] == t]
@@ -188,16 +219,35 @@ def main() -> None:
                 for c in r["top_citations"]:
                     print(f"        · {c}")
 
-    out_dir = EVAL_DIR / "results"
-    out_dir.mkdir(exist_ok=True)
-    tag = "rerank" if rerank_on else "norerank"
-    out = out_dir / f"retrieval_{datetime.now():%Y%m%d_%H%M}_k{k}_{tag}.json"
+    vram_mb = None
+    try:
+        import torch
+        if torch.cuda.is_available():
+            vram_mb = round(torch.cuda.max_memory_allocated() / 2**20)
+    except Exception:  # noqa: BLE001 - chỉ là số liệu phụ
+        pass
+    avg_ms = round(statistics.mean(r["retrieval_ms"] for r in rows))
+
+    tag = args.tag or (("rerank" if rerank_on else "norerank") + ("" if config.HYBRID_ENABLED else "_nohybrid"))
+    if args.json_out:
+        out = Path(args.json_out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        out_dir = EVAL_DIR / "results"
+        out_dir.mkdir(exist_ok=True)
+        out = out_dir / f"retrieval_{datetime.now():%Y%m%d_%H%M}_k{k}_{tag}.json"
     out.write_text(json.dumps({
         "config": {"TOP_K": k, "MAX_DISTANCE": config.MAX_DISTANCE,
                    "NEIGHBOR_WINDOW": config.NEIGHBOR_WINDOW, "CHUNK_SIZE": config.CHUNK_SIZE,
-                   "RERANK": config.RERANK_MODEL if rerank_on else None, "chunks": total_chunks},
+                   "RERANK": config.RERANK_MODEL if rerank_on else None, "chunks": total_chunks,
+                   "HYBRID": config.HYBRID_ENABLED, "RRF_K": config.RRF_K,
+                   "TAG": tag, "EMBEDDING_MODEL": config.EMBEDDING_MODEL,
+                   "CHUNK_MODE": config.CHUNK_MODE, "CHUNK_OVERLAP": config.CHUNK_OVERLAP,
+                   "CLEAN_LOADER": config.CLEAN_LOADER, "QUERY_EXPANSION": config.QUERY_EXPANSION,
+                   "SPLIT_QUESTIONS": config.SPLIT_QUESTIONS},
         "summary": {"n": n, "hit1": hit(scored, 1), "hit3": hit(scored, 3), f"hit{k}": hit(scored, k),
                     "mrr": round(mrr(scored), 3), "ctx_hit": ctx,
+                    "n_chunks": total_chunks, "avg_ms": avg_ms, "vram_mb": vram_mb,
                     "vector_only": {"hit1": hit(scored, 1, "vec_rank"), f"hit{k}": hit(scored, k, "vec_rank")}},
         "rows": rows,
     }, ensure_ascii=False, indent=2), encoding="utf-8")

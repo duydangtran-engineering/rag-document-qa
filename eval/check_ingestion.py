@@ -23,7 +23,8 @@ sys.path.insert(0, str(ROOT))
 
 from src import config  # noqa: E402
 from src.chunker import chunk_blocks  # noqa: E402
-from src.loader import is_heading_line, load_pdf_with_report, load_document  # noqa: E402
+from src.loader import (is_heading_line, load_pdf_with_report, load_document,  # noqa: E402
+                        parse_heading)
 
 # (dòng, có phải tiêu đề không). Mỗi ca là một lỗi thật đã gặp trong 450 chunk đầu tiên.
 HEADING_CASES = [
@@ -48,10 +49,25 @@ HEADING_CASES = [
     ("PHẦN 9. BẢNG TRA CỨU NHANH THUẬT NGỮ ............ 26", False),  # dòng mục lục
 ]
 
+# Cả một ĐOẠN (không phải một dòng): tiêu đề đánh số viết thường của báo cáo thống kê.
+PARAGRAPH_CASES = [
+    ("3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh", True),
+    ("9. Chuyển dịch cơ cấu doanh nghiệp", True),
+    ("II. TÌNH HÌNH DOANH NGHIỆP THÀNH LẬP MỚI, QUAY TRỞ LẠI HOẠT ĐỘNG; DOANH NGHIỆP TẠM NGỪNG "
+     "HOẠT ĐỘNG VÀ DOANH NGHIỆP GIẢI THỂ", True),
+    # khoản của một điều luật: luôn có dấu câu
+    ("1. Người nào dùng vũ lực, đe dọa dùng vũ lực ngay tức khắc thì bị phạt tù từ 03 năm đến 10 năm.", False),
+    ("2. Phạm tội thuộc một trong các trường hợp sau đây:", False),
+    ("1. Hình phạt chính bao gồm:", False),
+]
+
 
 def run_heading_tests() -> bool:
     bad = [(line, want) for line, want in HEADING_CASES if is_heading_line(line) != want]
-    print(f"Test nhận diện tiêu đề: {len(HEADING_CASES) - len(bad)}/{len(HEADING_CASES)} đúng")
+    bad += [(p, want) for p, want in PARAGRAPH_CASES
+            if (parse_heading(p, paragraph=True) is not None) != want]
+    total = len(HEADING_CASES) + len(PARAGRAPH_CASES)
+    print(f"Test nhận diện tiêu đề: {total - len(bad)}/{total} đúng")
     for line, want in bad:
         print(f"   SAI: {line!r} -> mong đợi {'là' if want else 'KHÔNG là'} tiêu đề")
     return not bad

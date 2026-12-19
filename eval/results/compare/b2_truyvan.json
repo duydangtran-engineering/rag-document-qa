@@ -1,0 +1,1595 @@
+{
+  "config": {
+    "TOP_K": 5,
+    "MAX_DISTANCE": 1.0,
+    "NEIGHBOR_WINDOW": 1,
+    "CHUNK_SIZE": 800,
+    "RERANK": null,
+    "chunks": 3543,
+    "HYBRID": false,
+    "RRF_K": 60,
+    "TAG": "b2_truyvan",
+    "EMBEDDING_MODEL": "BAAI/bge-m3",
+    "CHUNK_MODE": "smart",
+    "CHUNK_OVERLAP": 150,
+    "CLEAN_LOADER": true,
+    "QUERY_EXPANSION": true,
+    "SPLIT_QUESTIONS": true
+  },
+  "summary": {
+    "n": 51,
+    "hit1": 26,
+    "hit3": 37,
+    "hit5": 41,
+    "mrr": 0.634,
+    "ctx_hit": 44,
+    "n_chunks": 3543,
+    "avg_ms": 69,
+    "vram_mb": 2176,
+    "vector_only": {
+      "hit1": 26,
+      "hit5": 39
+    }
+  },
+  "rows": [
+    {
+      "id": "B01",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Đến năm 2017, bao nhiêu phần trăm người cao tuổi ở Thái Lan được hưởng hưu trí?",
+      "top1_sim": 0.508,
+      "top1_rerank": null,
+      "retrieval_ms": 76,
+      "n_context": 10,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 80 – BÌNH QUÂN TRÊN 1000 DÂN TRONG ĐỘ TUỔI LAO ĐỘNG THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 79 – MẬT ĐỘ DOANH NGHIỆP ĐANG HOẠT ĐỘNG THỜI ĐIỂM 31/12 BÌNH QUÂN TRÊN 1000 DÂN TRONG ĐỘ TUỔI LAO ĐỘNG THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 100 – TỶ LỆ VỐN CHỦ SỞ HỮU CỦA DOANH NGHIỆP ĐANG HOẠT ĐỘNG CÓ KẾT QUẢ SẢN XUẤT KINH DOANH THỜI ĐIỂM 31/12 THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 95 – CÓ KẾT QUẢ SẢN XUẤT KINH DOANH THỜI ĐIỂM 31/12 THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 79 – MẬT ĐỘ DOANH NGHIỆP ĐANG HOẠT ĐỘNG THỜI ĐIỂM 31/12 BÌNH QUÂN TRÊN 1000 DÂN TRONG ĐỘ TUỔI LAO ĐỘNG THEO ĐỊA PHƯƠNG"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 2,
+      "pool_via": {
+        "vector": 10,
+        "keyword": 10
+      },
+      "rank": null,
+      "ctx_hit": false,
+      "ctx_purity": 0.0
+    },
+    {
+      "id": "B02",
+      "type": "paraphrase",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Thái Lan đã làm gì để giúp lao động phi chính thức tiết kiệm cho tuổi già?",
+      "top1_sim": 0.752,
+      "top1_rerank": null,
+      "retrieval_ms": 31,
+      "n_context": 6,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 34 – 3.2. Kinh nghiệm của Thái Lan",
+        "baocao_chinhsach_bhxh.pdf – trang 33 – 3.2. Kinh nghiệm của Thái Lan",
+        "baocao_chinhsach_bhxh.pdf – trang 34 – 3.2. Kinh nghiệm của Thái Lan",
+        "baocao_chinhsach_bhxh.pdf – trang 34 – 3.2. Kinh nghiệm của Thái Lan",
+        "baocao_chinhsach_bhxh.pdf – trang 33 – 3.2. Kinh nghiệm của Thái Lan"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 8,
+        "keyword": 6,
+        "vector": 6
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B03",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Chính phủ hỗ trợ hộ nghèo, cận nghèo tham gia BHXH tự nguyện ở mức nào?",
+      "top1_sim": 0.723,
+      "top1_rerank": null,
+      "retrieval_ms": 63,
+      "n_context": 10,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 27 – 1.2.2. Quy định đóng bảo hiểm xã hội tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 66 – 2. Các yếu tố tác động khác",
+        "baocao_chinhsach_bhxh.pdf – trang 54 – 2. Tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 54 – 2. Tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 26 – 1.2.2. Quy định đóng bảo hiểm xã hội tự nguyện"
+      ],
+      "vec_rank": 13,
+      "pool_vec": 15,
+      "pool_hyb": 5,
+      "pool_via": {
+        "both": 9,
+        "keyword": 5,
+        "vector": 6
+      },
+      "rank": 15,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B04",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Tuổi của người lao động ảnh hưởng thế nào đến xác suất tham gia BHXH tự nguyện?",
+      "top1_sim": 0.801,
+      "top1_rerank": null,
+      "retrieval_ms": 49,
+      "n_context": 8,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 81 – 1. Các yếu tố tác động tới xác suất tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 60 – III. CÁC YẾU TỐ TÁC ĐỘNG TỚI SỰ THAM GIA BHXH",
+        "baocao_chinhsach_bhxh.pdf – trang 60 – III. CÁC YẾU TỐ TÁC ĐỘNG TỚI SỰ THAM GIA BHXH",
+        "baocao_chinhsach_bhxh.pdf – trang 59 – III. CÁC YẾU TỐ TÁC ĐỘNG TỚI SỰ THAM GIA BHXH",
+        "baocao_chinhsach_bhxh.pdf – trang 60 – III. CÁC YẾU TỐ TÁC ĐỘNG TỚI SỰ THAM GIA BHXH"
+      ],
+      "vec_rank": 4,
+      "pool_vec": 4,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 7,
+        "keyword": 6,
+        "vector": 7
+      },
+      "rank": 4,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B05",
+      "type": "casual",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "người càng lớn tuổi thì càng ít đóng bảo hiểm tự nguyện đúng ko",
+      "top1_sim": 0.672,
+      "top1_rerank": null,
+      "retrieval_ms": 63,
+      "n_context": 10,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 51 – 2. Tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 46 – 2. Tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 13 – TÓM TẮT TOÀN VĂN",
+        "baocao_chinhsach_bhxh.pdf – trang 31 – 2. So sánh các quy định của Việt Nam và các chuẩn quốc tế",
+        "baocao_chinhsach_bhxh.pdf – trang 13 – TÓM TẮT TOÀN VĂN"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 8,
+      "pool_via": {
+        "both": 6,
+        "keyword": 6,
+        "vector": 8
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B06",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Lao động chỉ có thỏa thuận miệng thì khả năng tham gia BHXH tự nguyện ra sao?",
+      "top1_sim": 0.724,
+      "top1_rerank": null,
+      "retrieval_ms": 69,
+      "n_context": 11,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 52 – 2. Tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 63 – III. CÁC YẾU TỐ TÁC ĐỘNG TỚI SỰ THAM GIA BHXH",
+        "baocao_chinhsach_bhxh.pdf – trang 13 – TÓM TẮT TOÀN VĂN",
+        "baocao_chinhsach_bhxh.pdf – trang 12 – TÓM TẮT TOÀN VĂN",
+        "baocao_chinhsach_bhxh.pdf – trang 66 – 2. Các yếu tố tác động khác"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 5,
+        "vector": 9,
+        "keyword": 6
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B07",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Với lao động từ 60 tuổi trở lên, trình độ học vấn có ảnh hưởng đến việc tham gia BHXH tự nguyện không?",
+      "top1_sim": 0.814,
+      "top1_rerank": null,
+      "retrieval_ms": 56,
+      "n_context": 9,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 48 – 2. Tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 13 – TÓM TẮT TOÀN VĂN",
+        "baocao_chinhsach_bhxh.pdf – trang 48 – 2. Tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 60 – III. CÁC YẾU TỐ TÁC ĐỘNG TỚI SỰ THAM GIA BHXH",
+        "baocao_chinhsach_bhxh.pdf – trang 39 – 1. Tham gia BHXH bắt buộc"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 13,
+        "keyword": 4,
+        "vector": 3
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B08",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Nghiên cứu sử dụng nguồn dữ liệu nào để phân tích tham gia BHXH bắt buộc?",
+      "top1_sim": 0.685,
+      "top1_rerank": null,
+      "retrieval_ms": 53,
+      "n_context": 9,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 37 – 1. Tham gia BHXH bắt buộc",
+        "baocao_chinhsach_bhxh.pdf – trang 20 – 2. Quản lý và phân tích dữ liệu",
+        "baocao_chinhsach_bhxh.pdf – trang 20 – 2. Quản lý và phân tích dữ liệu",
+        "baocao_chinhsach_bhxh.pdf – trang 74 – TÀI LIỆU THAM KHẢO",
+        "baocao_chinhsach_bhxh.pdf – trang 19 – 2. Phương pháp thống kê mô tả"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 7,
+        "keyword": 6,
+        "vector": 7
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B09",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Nghiên cứu dùng những phương pháp hồi quy nào?",
+      "top1_sim": 0.666,
+      "top1_rerank": null,
+      "retrieval_ms": 36,
+      "n_context": 7,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 83 – 2. Các mô hình định lượng",
+        "baocao_chinhsach_bhxh.pdf – trang 83 – 2. Các mô hình định lượng",
+        "baocao_chinhsach_bhxh.pdf – trang 83 – 2. Các mô hình định lượng",
+        "baocao_chinhsach_bhxh.pdf – trang 85 – 2. Các mô hình định lượng",
+        "baocao_chinhsach_bhxh.pdf – trang 83 – 2. Các mô hình định lượng"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 11,
+        "vector": 5,
+        "keyword": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B10",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Nghị quyết 28/TW đặt mục tiêu xây dựng hệ thống BHXH như thế nào?",
+      "top1_sim": 0.679,
+      "top1_rerank": null,
+      "retrieval_ms": 75,
+      "n_context": 11,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 31 – 2. So sánh các quy định của Việt Nam và các chuẩn quốc tế",
+        "baocao_chinhsach_bhxh.pdf – trang 33 – 2. So sánh các quy định của Việt Nam và các chuẩn quốc tế",
+        "baocao_chinhsach_bhxh.pdf – trang 17 – I. BỐI CẢNH NGHIÊN CỨU",
+        "baocao_chinhsach_bhxh.pdf – trang 76 – SO SÁNH QUY ĐỊNH CỦA VIỆT NAM VỀ BHXH VỚI CÁC CHUẨN QUỐC TẾ",
+        "baocao_chinhsach_bhxh.pdf – trang 80 – SO SÁNH QUY ĐỊNH CỦA VIỆT NAM VỀ BHXH VỚI CÁC CHUẨN QUỐC TẾ"
+      ],
+      "vec_rank": 3,
+      "pool_vec": 5,
+      "pool_hyb": 4,
+      "pool_via": {
+        "both": 12,
+        "vector": 4,
+        "keyword": 4
+      },
+      "rank": 5,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B11",
+      "type": "abbreviation",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Tỷ lệ LĐPCT ở nông thôn chiếm bao nhiêu?",
+      "top1_sim": 0.581,
+      "top1_rerank": null,
+      "retrieval_ms": 74,
+      "n_context": 11,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 18 – I. BỐI CẢNH NGHIÊN CỨU",
+        "baocao_chinhsach_bhxh.pdf – trang 61 – III. CÁC YẾU TỐ TÁC ĐỘNG TỚI SỰ THAM GIA BHXH",
+        "baocao_chinhsach_bhxh.pdf – trang 70 – III. CÁC KHUYẾN NGHỊ CHUNG",
+        "baocao_chinhsach_bhxh.pdf – trang 54 – 2. Tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 56 – 2. Tham gia BHXH tự nguyện"
+      ],
+      "vec_rank": 7,
+      "pool_vec": 3,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 14,
+        "keyword": 3,
+        "vector": 3
+      },
+      "rank": 3,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B12",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Giai đoạn 2016-2017, tiền lương tháng đóng BHXH bắt buộc được xác định thế nào?",
+      "top1_sim": 0.719,
+      "top1_rerank": null,
+      "retrieval_ms": 53,
+      "n_context": 9,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 25 – 1.1.2. Quy định về mức đóng BHXH bắt buộc",
+        "baocao_chinhsach_bhxh.pdf – trang 44 – 1. Tham gia BHXH bắt buộc",
+        "baocao_chinhsach_bhxh.pdf – trang 12 – TÓM TẮT TOÀN VĂN",
+        "baocao_chinhsach_bhxh.pdf – trang 44 – 1. Tham gia BHXH bắt buộc",
+        "baocao_chinhsach_bhxh.pdf – trang 25 – 1.1.2. Quy định về mức đóng BHXH bắt buộc"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 10,
+        "vector": 5,
+        "keyword": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B13",
+      "type": "table",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Tỷ lệ tham gia BHXH bắt buộc của lao động có hợp đồng không thời hạn năm 2016 và 2019 là bao nhiêu?",
+      "top1_sim": 0.753,
+      "top1_rerank": null,
+      "retrieval_ms": 67,
+      "n_context": 10,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 41 – 1. Tham gia BHXH bắt buộc",
+        "baocao_chinhsach_bhxh.pdf – trang 41 – 1. Tham gia BHXH bắt buộc",
+        "baocao_chinhsach_bhxh.pdf – trang 38 – 1. Tham gia BHXH bắt buộc",
+        "baocao_chinhsach_bhxh.pdf – trang 52 – 2. Tham gia BHXH tự nguyện",
+        "baocao_chinhsach_bhxh.pdf – trang 37 – 1. Tham gia BHXH bắt buộc"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 13,
+        "vector": 3,
+        "keyword": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "S02",
+      "type": "summary",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Báo cáo bảo hiểm xã hội đưa ra những khuyến nghị chính sách nào?",
+      "top1_sim": 0.656,
+      "top1_rerank": null,
+      "retrieval_ms": 57,
+      "n_context": 9,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 71 – III. CÁC KHUYẾN NGHỊ CHUNG",
+        "baocao_chinhsach_bhxh.pdf – trang 71 – III. CÁC KHUYẾN NGHỊ CHUNG",
+        "baocao_chinhsach_bhxh.pdf – trang 72 – TÀI LIỆU THAM KHẢO",
+        "baocao_chinhsach_bhxh.pdf – trang 68 – PHẦN 3",
+        "baocao_chinhsach_bhxh.pdf – trang 73 – TÀI LIỆU THAM KHẢO"
+      ]
+    },
+    {
+      "id": "H01",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Người từ đủ bao nhiêu tuổi thì phải chịu trách nhiệm hình sự về mọi tội phạm?",
+      "top1_sim": 0.785,
+      "top1_rerank": null,
+      "retrieval_ms": 62,
+      "n_context": 9,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 3 – Điều 12. Tuổi chịu trách nhiệm hình sự",
+        "Criminal_Law_2015.pdf – trang 3 – Điều 11. Vô ý phạm tội",
+        "Criminal_Law_2015.pdf – trang 3 – Điều 15. Phạm tội chưa đạt",
+        "Criminal_Law_2015.pdf – trang 15 – Điều 91. Nguyên tắc xử lý đối với người dưới 18 tuổi phạm tội",
+        "Criminal_Law_2015.pdf – trang 15 – Điều 90. Áp dụng Bộ luật hình sự đối với người dưới 18 tuổi phạm tội"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 4,
+        "vector": 8,
+        "keyword": 8
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H02",
+      "type": "list",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về những tội nào?",
+      "top1_sim": 0.782,
+      "top1_rerank": null,
+      "retrieval_ms": 52,
+      "n_context": 8,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 3 – Điều 12. Tuổi chịu trách nhiệm hình sự",
+        "Criminal_Law_2015.pdf – trang 3 – Điều 11. Vô ý phạm tội",
+        "Criminal_Law_2015.pdf – trang 3 – Điều 15. Phạm tội chưa đạt",
+        "Criminal_Law_2015.pdf – trang 3 – Điều 12. Tuổi chịu trách nhiệm hình sự",
+        "Criminal_Law_2015.pdf – trang 15 – Điều 91. Nguyên tắc xử lý đối với người dưới 18 tuổi phạm tội"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 9,
+        "vector": 7,
+        "keyword": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H03",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Thế nào là tội phạm ít nghiêm trọng?",
+      "top1_sim": 0.596,
+      "top1_rerank": null,
+      "retrieval_ms": 74,
+      "n_context": 10,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 2 – Điều 8. Khái niệm tội phạm",
+        "Criminal_Law_2015.pdf – trang 8 – Điều 51. Các tình tiết giảm nhẹ trách nhiệm hình sự",
+        "Criminal_Law_2015.pdf – trang 15 – Điều 91. Nguyên tắc xử lý đối với người dưới 18 tuổi phạm tội",
+        "Criminal_Law_2015.pdf – trang 2 – Điều 8. Khái niệm tội phạm",
+        "Criminal_Law_2015.pdf – trang 5 – Điều 29. Căn cứ miễn trách nhiệm hình sự"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 4,
+        "keyword": 9,
+        "vector": 7
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H04",
+      "type": "list",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Bộ luật hình sự có những loại hình phạt chính nào?",
+      "top1_sim": 0.694,
+      "top1_rerank": null,
+      "retrieval_ms": 54,
+      "n_context": 8,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 5 – Điều 32. Các hình phạt đối với người phạm tội",
+        "Criminal_Law_2015.pdf – trang 2 – Điều 8. Khái niệm tội phạm",
+        "Criminal_Law_2015.pdf – trang 2 – Điều 9. Phân loại tội phạm",
+        "Criminal_Law_2015.pdf – trang 5 – Điều 30. Khái niệm hình phạt",
+        "Criminal_Law_2015.pdf – trang 6 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 9,
+      "pool_via": {
+        "both": 8,
+        "vector": 5,
+        "keyword": 7
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H05",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Mức tối thiểu và tối đa của hình phạt tù có thời hạn là bao nhiêu?",
+      "top1_sim": 0.721,
+      "top1_rerank": null,
+      "retrieval_ms": 80,
+      "n_context": 11,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 17 – Điều 101. Tù có thời hạn",
+        "Criminal_Law_2015.pdf – trang 6 – Điều 38. Tù có thời hạn",
+        "Criminal_Law_2015.pdf – trang 10 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN",
+        "Criminal_Law_2015.pdf – trang 86 – Điều 301. Tội bắt cóc con tin",
+        "Criminal_Law_2015.pdf – trang 62 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 4,
+        "keyword": 9,
+        "vector": 7
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H06",
+      "type": "paraphrase",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Phụ nữ đang nuôi con nhỏ có bị áp dụng án tử hình không?",
+      "top1_sim": 0.695,
+      "top1_rerank": null,
+      "retrieval_ms": 70,
+      "n_context": 10,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 7 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN",
+        "Criminal_Law_2015.pdf – trang 20 – Điều 123. Tội giết người",
+        "Criminal_Law_2015.pdf – trang 107 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN",
+        "Criminal_Law_2015.pdf – trang 86 – Điều 301. Tội bắt cóc con tin",
+        "Criminal_Law_2015.pdf – trang 6 – Điều 40. Tử hình"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 5,
+        "vector": 7,
+        "keyword": 8
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H07",
+      "type": "casual",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "tự thú thì có được giảm nhẹ tội ko",
+      "top1_sim": 0.621,
+      "top1_rerank": null,
+      "retrieval_ms": 50,
+      "n_context": 8,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 18 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN",
+        "Criminal_Law_2015.pdf – trang 8 – Điều 51. Các tình tiết giảm nhẹ trách nhiệm hình sự",
+        "Criminal_Law_2015.pdf – trang 8 – Điều 51. Các tình tiết giảm nhẹ trách nhiệm hình sự",
+        "Criminal_Law_2015.pdf – trang 17 – Điều 105. Giảm mức hình phạt đã tuyên",
+        "Criminal_Law_2015.pdf – trang 5 – Điều 29. Căn cứ miễn trách nhiệm hình sự"
+      ],
+      "vec_rank": 3,
+      "pool_vec": 3,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 7,
+        "vector": 7,
+        "keyword": 6
+      },
+      "rank": 3,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H08",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Thời hiệu truy cứu trách nhiệm hình sự đối với tội phạm nghiêm trọng là bao lâu?",
+      "top1_sim": 0.795,
+      "top1_rerank": null,
+      "retrieval_ms": 41,
+      "n_context": 7,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 5 – Điều 27. Thời hiệu truy cứu trách nhiệm hình sự",
+        "Criminal_Law_2015.pdf – trang 5 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN",
+        "Criminal_Law_2015.pdf – trang 105 – Điều 369. Tội không truy cứu trách nhiệm hình sự người có tội",
+        "Criminal_Law_2015.pdf – trang 105 – Điều 368. Tội truy cứu trách nhiệm hình sự người không có tội",
+        "Criminal_Law_2015.pdf – trang 105 – Điều 369. Tội không truy cứu trách nhiệm hình sự người có tội"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 9,
+        "keyword": 6,
+        "vector": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H09",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Trộm cắp tài sản trị giá bao nhiêu thì bị truy cứu trách nhiệm hình sự?",
+      "top1_sim": 0.697,
+      "top1_rerank": null,
+      "retrieval_ms": 35,
+      "n_context": 6,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 32 – Điều 173. Tội trộm cắp tài sản",
+        "Criminal_Law_2015.pdf – trang 32 – Điều 173. Tội trộm cắp tài sản",
+        "Criminal_Law_2015.pdf – trang 32 – Điều 173. Tội trộm cắp tài sản",
+        "Criminal_Law_2015.pdf – trang 32 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN",
+        "Criminal_Law_2015.pdf – trang 30 – Điều 168. Tội cướp tài sản"
+      ],
+      "vec_rank": 4,
+      "pool_vec": 4,
+      "pool_hyb": 3,
+      "pool_via": {
+        "both": 3,
+        "keyword": 8,
+        "vector": 9
+      },
+      "rank": 4,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H10",
+      "type": "article",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Tội giết người (Điều 123) khoản 1 bị phạt như thế nào?",
+      "top1_sim": 0.665,
+      "top1_rerank": null,
+      "retrieval_ms": 42,
+      "n_context": 7,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 20 – Điều 123. Tội giết người",
+        "Criminal_Law_2015.pdf – trang 20 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN",
+        "Criminal_Law_2015.pdf – trang 20 – Điều 123. Tội giết người",
+        "Criminal_Law_2015.pdf – trang 72 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN",
+        "Criminal_Law_2015.pdf – trang 89 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 3,
+      "pool_via": {
+        "both": 5,
+        "vector": 8,
+        "keyword": 7
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H11",
+      "type": "cross_chunk",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Trốn đóng bảo hiểm xã hội cho người lao động có bị xử lý hình sự không?",
+      "top1_sim": 0.729,
+      "top1_rerank": null,
+      "retrieval_ms": 34,
+      "n_context": 6,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 47 – Điều 216. Tội trốn đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp cho người lao",
+        "Criminal_Law_2015.pdf – trang 47 – Điều 216. Tội trốn đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp cho người lao",
+        "Criminal_Law_2015.pdf – trang 47 – Điều 216. Tội trốn đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp cho người lao",
+        "Criminal_Law_2015.pdf – trang 47 – Điều 216. Tội trốn đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp cho người lao",
+        "Criminal_Law_2015.pdf – trang 13 – Điều 76. Phạm vi chịu trách nhiệm hình sự của pháp nhân thương mại"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 8,
+        "keyword": 6,
+        "vector": 6
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H12",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Lái xe không có giấy phép lái xe gây tai nạn thì bị phạt tù bao nhiêu năm?",
+      "top1_sim": 0.677,
+      "top1_rerank": null,
+      "retrieval_ms": 80,
+      "n_context": 11,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 67 – Điều 260. Tội vi phạm quy định về tham gia giao thông đường bộ",
+        "Criminal_Law_2015.pdf – trang 77 – Điều 279. Tội đưa vào sử dụng phương tiện giao thông đường không không bảo đảm an",
+        "Criminal_Law_2015.pdf – trang 76 – Điều 276. Tội giao cho người không đủ điều kiện điều khiển các phương tiện giao thông",
+        "Criminal_Law_2015.pdf – trang 75 – Điều 275. Tội điều động người không đủ điều kiện điều khiển các phương tiện giao thông",
+        "Criminal_Law_2015.pdf – trang 73 – Điều 271. Tội giao cho người không đủ điều kiện điều khiển các phương tiện giao thông"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 7,
+        "vector": 7,
+        "keyword": 6
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H13",
+      "type": "abbreviation",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Người bao nhiêu tuổi phải chịu TNHS về mọi tội phạm theo BLHS?",
+      "top1_sim": 0.659,
+      "top1_rerank": null,
+      "retrieval_ms": 51,
+      "n_context": 8,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 3 – Điều 12. Tuổi chịu trách nhiệm hình sự",
+        "Criminal_Law_2015.pdf – trang 3 – Điều 11. Vô ý phạm tội",
+        "Criminal_Law_2015.pdf – trang 15 – Điều 91. Nguyên tắc xử lý đối với người dưới 18 tuổi phạm tội",
+        "Criminal_Law_2015.pdf – trang 3 – Điều 12. Tuổi chịu trách nhiệm hình sự",
+        "Criminal_Law_2015.pdf – trang 15 – Điều 90. Áp dụng Bộ luật hình sự đối với người dưới 18 tuổi phạm tội"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 4,
+        "vector": 8,
+        "keyword": 8
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H14",
+      "type": "paraphrase",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Phòng vệ chính đáng có bị coi là tội phạm không?",
+      "top1_sim": 0.711,
+      "top1_rerank": null,
+      "retrieval_ms": 60,
+      "n_context": 9,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 4 – Điều 22. Phòng vệ chính đáng",
+        "Criminal_Law_2015.pdf – trang 20 – Điều 126. Tội giết người do vượt quá giới hạn phòng vệ chính đáng hoặc do vượt quá mức",
+        "Criminal_Law_2015.pdf – trang 114 – Điều 410. Tội vi phạm quy định về bảo vệ",
+        "Criminal_Law_2015.pdf – trang 4 – Điều 23. Tình thế cấp thiết",
+        "Criminal_Law_2015.pdf – trang 114 – Điều 409. Tội vi phạm quy định về trực ban, trực chiến, trực chỉ huy"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 7,
+        "vector": 7,
+        "keyword": 6
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H15",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Cố ý gây thương tích với tỷ lệ tổn thương cơ thể từ 11% đến 30% thì bị phạt thế nào?",
+      "top1_sim": 0.76,
+      "top1_rerank": null,
+      "retrieval_ms": 55,
+      "n_context": 8,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 22 – Điều 135. Tội cố ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác trong",
+        "Criminal_Law_2015.pdf – trang 22 – CÁC NỘI DUNG ĐƯỢC SỬA ĐỔI, HƯỚNG DẪN",
+        "Criminal_Law_2015.pdf – trang 21 – Điều 134. Tội cố ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác",
+        "Criminal_Law_2015.pdf – trang 22 – Điều 138. Tội vô ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác",
+        "Criminal_Law_2015.pdf – trang 22 – Điều 137. Tội gây thương tích hoặc gây tổn hại cho sức khỏe của người khác trong khi thi"
+      ],
+      "vec_rank": 18,
+      "pool_vec": 18,
+      "pool_hyb": 9,
+      "pool_via": {
+        "both": 12,
+        "keyword": 4,
+        "vector": 4
+      },
+      "rank": 18,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H16",
+      "type": "multi",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Tội cướp tài sản ở khoản 1 bị phạt tù bao nhiêu năm, và hình phạt tù có thời hạn tối đa là bao nhiêu năm?",
+      "top1_sim": 0.76,
+      "top1_rerank": null,
+      "retrieval_ms": 127,
+      "n_context": 18,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 31 – Điều 171. Tội cướp giật tài sản",
+        "Criminal_Law_2015.pdf – trang 31 – Điều 171. Tội cướp giật tài sản",
+        "Criminal_Law_2015.pdf – trang 31 – Điều 170. Tội cưỡng đoạt tài sản",
+        "Criminal_Law_2015.pdf – trang 30 – Điều 168. Tội cướp tài sản",
+        "Criminal_Law_2015.pdf – trang 30 – Điều 168. Tội cướp tài sản"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 3,
+      "pool_via": {
+        "both": 1,
+        "vector": 9,
+        "keyword": 10
+      },
+      "rank": null,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D01",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Đến ngày 31/12/2018 cả nước có bao nhiêu doanh nghiệp đang hoạt động?",
+      "top1_sim": 0.783,
+      "top1_rerank": null,
+      "retrieval_ms": 72,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 26 – 1. Doanh nghiệp đang hoạt động",
+        "DoanhNghiepVN_2019.pdf – trang 70 – BỘ CHỈ TIÊU ĐÁNH GIÁ PHÁT TRIỂN DOANH NGHIỆP 2018",
+        "DoanhNghiepVN_2019.pdf – trang 26 – I. TÌNH HÌNH DOANH NGHIỆP ĐANG HOẠT ĐỘNG VÀ DOANH NGHIỆP CÓ KẾT QUẢ SẢN XUẤT KINH DOANH",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 47 – 1. Doanh nghiệp thành lập mới"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 11,
+        "vector": 5,
+        "keyword": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D02",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Khu vực kinh tế nào có nhiều doanh nghiệp đang hoạt động nhất tại thời điểm 31/12/2018?",
+      "top1_sim": 0.725,
+      "top1_rerank": null,
+      "retrieval_ms": 102,
+      "n_context": 11,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 26 – 1. Doanh nghiệp đang hoạt động",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 70 – BỘ CHỈ TIÊU ĐÁNH GIÁ PHÁT TRIỂN DOANH NGHIỆP 2018",
+        "DoanhNghiepVN_2019.pdf – trang 74 – SỐ DOANH NGHIỆP ĐANG HOẠT ĐỘNG THỜI ĐIỂM 31/12 THEO NGÀNH KINH TẾ",
+        "DoanhNghiepVN_2019.pdf – trang 74 – SỐ DOANH NGHIỆP ĐANG HOẠT ĐỘNG THỜI ĐIỂM 31/12 THEO NGÀNH KINH TẾ"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 8,
+        "vector": 7,
+        "keyword": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D03",
+      "type": "casual",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "tp hcm chiếm bao nhiêu % số doanh nghiệp cả nước vậy",
+      "top1_sim": 0.664,
+      "top1_rerank": null,
+      "retrieval_ms": 94,
+      "n_context": 11,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 125 – TỶ LỆ DOANH NGHIỆP KINH DOANH CÓ LÃI THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 62 – CỦA CÁC ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 124 – TỶ LỆ DOANH NGHIỆP KINH DOANH CÓ LÃI THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 128 – TỶ LỆ DOANH NGHIỆP KINH DOANH LỖ THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 127 – TỶ LỆ DOANH NGHIỆP KINH DOANH LỖ THEO ĐỊA PHƯƠNG"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 15,
+      "pool_via": {
+        "both": 1,
+        "vector": 10,
+        "keyword": 9
+      },
+      "rank": null,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D04",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Năm 2018 bình quân cả nước có bao nhiêu doanh nghiệp đang hoạt động trên 1000 dân?",
+      "top1_sim": 0.774,
+      "top1_rerank": null,
+      "retrieval_ms": 52,
+      "n_context": 7,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 26 – 2.1. Mật độ doanh nghiệp đang hoạt động trên 1000 dân",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 2.2. Mật độ doanh nghiệp đang hoạt động trên 1000 dân trong độ tuổi lao động",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 2.1. Mật độ doanh nghiệp đang hoạt động trên 1000 dân",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 2.2. Mật độ doanh nghiệp đang hoạt động trên 1000 dân trong độ tuổi lao động",
+        "DoanhNghiepVN_2019.pdf – trang 47 – 1. Doanh nghiệp thành lập mới"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 12,
+        "vector": 5,
+        "keyword": 3
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D05",
+      "type": "list",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Những địa phương nào có mật độ doanh nghiệp trên 1000 dân thấp nhất cả nước?",
+      "top1_sim": 0.75,
+      "top1_rerank": null,
+      "retrieval_ms": 51,
+      "n_context": 7,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 27 – 2.1. Mật độ doanh nghiệp đang hoạt động trên 1000 dân",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 2.2. Mật độ doanh nghiệp đang hoạt động trên 1000 dân trong độ tuổi lao động",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 2.2. Mật độ doanh nghiệp đang hoạt động trên 1000 dân trong độ tuổi lao động",
+        "DoanhNghiepVN_2019.pdf – trang 62 – CỦA CÁC ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 26 – 2.1. Mật độ doanh nghiệp đang hoạt động trên 1000 dân"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 12,
+        "keyword": 5,
+        "vector": 3
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D06",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tổng sản phẩm trong nước năm 2018 tăng bao nhiêu phần trăm?",
+      "top1_sim": 0.731,
+      "top1_rerank": null,
+      "retrieval_ms": 74,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 16 – 1. Tăng trưởng tổng sản phẩm trong nước",
+        "DoanhNghiepVN_2019.pdf – trang 18 – 1. Tăng trưởng tổng sản phẩm trong nước",
+        "DoanhNghiepVN_2019.pdf – trang 17 – 1. Tăng trưởng tổng sản phẩm trong nước",
+        "DoanhNghiepVN_2019.pdf – trang 17 – 1. Tăng trưởng tổng sản phẩm trong nước",
+        "DoanhNghiepVN_2019.pdf – trang 17 – 1. Tăng trưởng tổng sản phẩm trong nước"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 14,
+        "keyword": 2,
+        "vector": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D07",
+      "type": "paraphrase",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Khu vực doanh nghiệp nhà nước có bao nhiêu doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh năm 2017?",
+      "top1_sim": 0.737,
+      "top1_rerank": null,
+      "retrieval_ms": 73,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 27 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 29 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 81 – SỐ DOANH NGHIỆP ĐANG HOẠT ĐỘNG CÓ KẾT QUẢ SẢN XUẤT KINH DOANH",
+        "DoanhNghiepVN_2019.pdf – trang 26 – 1. Doanh nghiệp đang hoạt động"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 4,
+        "vector": 8,
+        "keyword": 8
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D08",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Ngành công nghiệp chế biến, chế tạo tăng bao nhiêu phần trăm trong năm 2018?",
+      "top1_sim": 0.643,
+      "top1_rerank": null,
+      "retrieval_ms": 39,
+      "n_context": 6,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 16 – 1. Tăng trưởng tổng sản phẩm trong nước",
+        "DoanhNghiepVN_2019.pdf – trang 16 – 1. Tăng trưởng tổng sản phẩm trong nước",
+        "DoanhNghiepVN_2019.pdf – trang 16 – 1. Tăng trưởng tổng sản phẩm trong nước",
+        "DoanhNghiepVN_2019.pdf – trang 18 – 1. Tăng trưởng tổng sản phẩm trong nước",
+        "DoanhNghiepVN_2019.pdf – trang 17 – 1. Tăng trưởng tổng sản phẩm trong nước"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 10,
+        "vector": 6,
+        "keyword": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D09",
+      "type": "multi",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Doanh nghiệp FDI chiếm bao nhiêu phần trăm số doanh nghiệp có kết quả SXKD, và khu vực nông, lâm nghiệp và thủy sản có bao nhiêu doanh nghiệp đang hoạt động năm 2018?",
+      "top1_sim": 0.71,
+      "top1_rerank": null,
+      "retrieval_ms": 158,
+      "n_context": 19,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 29 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 35 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 28 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 33 – 5. Nguồn vốn cho sản xuất kinh doanh của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 20,
+      "pool_via": {
+        "both": 9,
+        "vector": 4,
+        "keyword": 7
+      },
+      "rank": null,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D10",
+      "type": "abbreviation",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Cả nước có bao nhiêu doanh nghiệp đang hoạt động có kết quả SXKD tại thời điểm 31/12/2017?",
+      "top1_sim": 0.754,
+      "top1_rerank": null,
+      "retrieval_ms": 79,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 27 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 28 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 29 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 30 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 10,
+        "vector": 5,
+        "keyword": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D11",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Địa phương nào có thu nhập bình quân một lao động một tháng cao nhất năm 2017 và là bao nhiêu?",
+      "top1_sim": 0.689,
+      "top1_rerank": null,
+      "retrieval_ms": 83,
+      "n_context": 10,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 41 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 44 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 42 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 41 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 41 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 7,
+        "keyword": 6,
+        "vector": 7
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D12",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Địa phương nào có tỷ lệ doanh nghiệp kinh doanh có lãi cao nhất năm 2017?",
+      "top1_sim": 0.707,
+      "top1_rerank": null,
+      "retrieval_ms": 95,
+      "n_context": 11,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 38 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 43 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 44 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 125 – TỶ LỆ DOANH NGHIỆP KINH DOANH CÓ LÃI THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 37 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 3,
+      "pool_vec": 3,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 5,
+        "vector": 8,
+        "keyword": 7
+      },
+      "rank": 3,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D13",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Địa phương nào có doanh thu thuần của doanh nghiệp năm 2017 thấp nhất?",
+      "top1_sim": 0.668,
+      "top1_rerank": null,
+      "retrieval_ms": 74,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 36 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 44 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 36 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 35 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 38 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 8,
+        "vector": 6,
+        "keyword": 6
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D14",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tại thời điểm 31/12/2017, tổng số lao động đang làm việc trong các doanh nghiệp có kết quả SXKD là bao nhiêu?",
+      "top1_sim": 0.739,
+      "top1_rerank": null,
+      "retrieval_ms": 83,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 30 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 3. Doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 30 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 31 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 31 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 11,
+        "vector": 5,
+        "keyword": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D15",
+      "type": "casual",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "doanh nghiệp FDI thu hút khoảng bao nhiêu triệu lao động",
+      "top1_sim": 0.668,
+      "top1_rerank": null,
+      "retrieval_ms": 74,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 32 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 31 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 31 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 33 – 5. Nguồn vốn cho sản xuất kinh doanh của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 33 – 5. Nguồn vốn cho sản xuất kinh doanh của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 13,
+        "keyword": 4,
+        "vector": 3
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D16",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tổng nguồn vốn sử dụng cho sản xuất kinh doanh của doanh nghiệp tại thời điểm 31/12/2017 là bao nhiêu?",
+      "top1_sim": 0.654,
+      "top1_rerank": null,
+      "retrieval_ms": 96,
+      "n_context": 11,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 250 – NGUỒN VỐN CỦA DOANH NGHIỆP ĐANG HOẠT ĐỘNG CÓ KẾT QUẢ SẢN XUẤT KINH DOANH",
+        "DoanhNghiepVN_2019.pdf – trang 442 – NGUỒN VỐN CỦA DOANH NGHIỆP ĐANG HOẠT ĐỘNG CÓ KẾT QUẢ SẢN XUẤT KINH DOANH",
+        "DoanhNghiepVN_2019.pdf – trang 220 – NGUỒN VỐN CỦA DOANH NGHIỆP ĐANG HOẠT ĐỘNG CÓ KẾT QUẢ SẢN XUẤT KINH DOANH",
+        "DoanhNghiepVN_2019.pdf – trang 448 – NGUỒN VỐN CỦA DOANH NGHIỆP ĐANG HOẠT ĐỘNG CÓ KẾT QUẢ SẢN XUẤT KINH DOANH",
+        "DoanhNghiepVN_2019.pdf – trang 376 – NGUỒN VỐN CỦA DOANH NGHIỆP ĐANG HOẠT ĐỘNG CÓ KẾT QUẢ SẢN XUẤT KINH DOANH"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 2,
+      "pool_via": {
+        "vector": 10,
+        "keyword": 10
+      },
+      "rank": null,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D17",
+      "type": "paraphrase",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Khu vực kinh tế nào thu hút nhiều lao động nhất trong các doanh nghiệp?",
+      "top1_sim": 0.724,
+      "top1_rerank": null,
+      "retrieval_ms": 72,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 32 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 30 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 32 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 31 – 4. Lao động của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 33 – 5. Nguồn vốn cho sản xuất kinh doanh của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 14,
+        "keyword": 3,
+        "vector": 3
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D18",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tổng doanh thu thuần doanh nghiệp tạo ra năm 2017 là bao nhiêu?",
+      "top1_sim": 0.703,
+      "top1_rerank": null,
+      "retrieval_ms": 71,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 44 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 35 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 35 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 37 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 44 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 9,
+        "keyword": 7,
+        "vector": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D19",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Thu nhập bình quân một lao động một tháng năm 2017 của toàn bộ khu vực doanh nghiệp là bao nhiêu?",
+      "top1_sim": 0.739,
+      "top1_rerank": null,
+      "retrieval_ms": 62,
+      "n_context": 8,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 41 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 41 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 42 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 41 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 44 – 8. Một số chỉ tiêu phản ánh hiệu quả của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 8,
+      "pool_vec": 8,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 6,
+        "keyword": 8,
+        "vector": 6
+      },
+      "rank": 8,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D20",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tốc độ tăng doanh thu thuần của doanh nghiệp năm 2017 so với 2016 cao nhất ở địa phương nào?",
+      "top1_sim": 0.772,
+      "top1_rerank": null,
+      "retrieval_ms": 88,
+      "n_context": 10,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 36 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 66 – CỦA CÁC ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 38 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 35 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh",
+        "DoanhNghiepVN_2019.pdf – trang 36 – 6. Doanh thu của doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh"
+      ],
+      "vec_rank": 6,
+      "pool_vec": 6,
+      "pool_hyb": 5,
+      "pool_via": {
+        "both": 13,
+        "keyword": 3,
+        "vector": 4
+      },
+      "rank": 6,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "S03",
+      "type": "summary",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Sách trắng doanh nghiệp đề xuất những giải pháp nào để phát triển doanh nghiệp?",
+      "top1_sim": 0.696,
+      "top1_rerank": null,
+      "retrieval_ms": 52,
+      "n_context": 7,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 4 – LỜI NÓI ĐẦU",
+        "DoanhNghiepVN_2019.pdf – trang 4 – Phần V: Bộ chỉ tiêu đánh giá phát triển doanh nghiệp 2018 và giai đoạn 2016-2018",
+        "DoanhNghiepVN_2019.pdf – trang 4 – Phần IV: Bộ chỉ tiêu đánh giá phát triển doanh nghiệp 2018 và giai đoạn 2016-2018",
+        "DoanhNghiepVN_2019.pdf – trang 55 – ĐỀ XUẤT GIẢI PHÁP PHÁT TRIỂN DOANH NGHIỆP",
+        "DoanhNghiepVN_2019.pdf – trang 57 – ĐỀ XUẤT GIẢI PHÁP PHÁT TRIỂN DOANH NGHIỆP"
+      ]
+    },
+    {
+      "id": "M01",
+      "type": "multi",
+      "source": null,
+      "question": "Tuổi chịu trách nhiệm hình sự thông thường là bao nhiêu, và cả nước có bao nhiêu doanh nghiệp đang hoạt động năm 2018?",
+      "top1_sim": 0.628,
+      "top1_rerank": null,
+      "retrieval_ms": 152,
+      "n_context": 19,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 62 – CỦA CÁC ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 27 – 2.2. Mật độ doanh nghiệp đang hoạt động trên 1000 dân trong độ tuổi lao động",
+        "DoanhNghiepVN_2019.pdf – trang 79 – MẬT ĐỘ DOANH NGHIỆP ĐANG HOẠT ĐỘNG THỜI ĐIỂM 31/12 BÌNH QUÂN TRÊN 1000 DÂN TRONG ĐỘ TUỔI LAO ĐỘNG THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 79 – MẬT ĐỘ DOANH NGHIỆP ĐANG HOẠT ĐỘNG THỜI ĐIỂM 31/12 BÌNH QUÂN TRÊN 1000 DÂN TRONG ĐỘ TUỔI LAO ĐỘNG THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 70 – BỘ CHỈ TIÊU ĐÁNH GIÁ PHÁT TRIỂN DOANH NGHIỆP 2018"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 17,
+      "pool_via": {
+        "vector": 10,
+        "keyword": 10
+      },
+      "rank": null,
+      "ctx_hit": true
+    },
+    {
+      "id": "M02",
+      "type": "multi",
+      "source": null,
+      "question": "Nghị quyết 28/TW đặt mục tiêu gì cho hệ thống BHXH, còn thời hiệu truy cứu trách nhiệm hình sự với tội phạm nghiêm trọng là bao lâu?",
+      "top1_sim": 0.64,
+      "top1_rerank": null,
+      "retrieval_ms": 124,
+      "n_context": 18,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 76 – SO SÁNH QUY ĐỊNH CỦA VIỆT NAM VỀ BHXH VỚI CÁC CHUẨN QUỐC TẾ",
+        "baocao_chinhsach_bhxh.pdf – trang 17 – I. BỐI CẢNH NGHIÊN CỨU",
+        "baocao_chinhsach_bhxh.pdf – trang 31 – 2. So sánh các quy định của Việt Nam và các chuẩn quốc tế",
+        "baocao_chinhsach_bhxh.pdf – trang 80 – SO SÁNH QUY ĐỊNH CỦA VIỆT NAM VỀ BHXH VỚI CÁC CHUẨN QUỐC TẾ",
+        "Criminal_Law_2015.pdf – trang 5 – Điều 27. Thời hiệu truy cứu trách nhiệm hình sự"
+      ],
+      "vec_rank": 6,
+      "pool_vec": 5,
+      "pool_hyb": 7,
+      "pool_via": {
+        "both": 12,
+        "vector": 3,
+        "keyword": 5
+      },
+      "rank": 5,
+      "ctx_hit": true
+    },
+    {
+      "id": "O01",
+      "type": "oos",
+      "source": null,
+      "question": "Thủ đô của nước Pháp là gì?",
+      "top1_sim": 0.381,
+      "top1_rerank": null,
+      "retrieval_ms": 94,
+      "n_context": 11,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 157 – SỐ DOANH NGHIỆP GIẢI THỂ THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 175 – SỐ DOANH NGHIỆP GIẢI THỂ THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 182 – SỐ DOANH NGHIỆP GIẢI THỂ THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 79 – MẬT ĐỘ DOANH NGHIỆP ĐANG HOẠT ĐỘNG THỜI ĐIỂM 31/12 BÌNH QUÂN TRÊN 1000 DÂN TRONG ĐỘ TUỔI LAO ĐỘNG THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 75 – SỐ DOANH NGHIỆP ĐANG HOẠT ĐỘNG THỜI ĐIỂM 31/12 THEO ĐỊA PHƯƠNG"
+      ]
+    },
+    {
+      "id": "O02",
+      "type": "oos",
+      "source": null,
+      "question": "Cách nấu phở bò ngon tại nhà?",
+      "top1_sim": 0.346,
+      "top1_rerank": null,
+      "retrieval_ms": 66,
+      "n_context": 8,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 95 – CÓ KẾT QUẢ SẢN XUẤT KINH DOANH THỜI ĐIỂM 31/12 THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 95 – CÓ KẾT QUẢ SẢN XUẤT KINH DOANH THỜI ĐIỂM 31/12 THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 101 – CÓ KẾT QUẢ SẢN XUẤT KINH DOANH THỜI ĐIỂM 31/12 THEO ĐỊA PHƯƠNG",
+        "Criminal_Law_2015.pdf – trang 38 – Điều 193. Tội sản xuất, buôn bán hàng giả là lương thực, thực phẩm, phụ gia thực phẩm",
+        "DoanhNghiepVN_2019.pdf – trang 101 – CÓ KẾT QUẢ SẢN XUẤT KINH DOANH THỜI ĐIỂM 31/12 THEO ĐỊA PHƯƠNG"
+      ]
+    },
+    {
+      "id": "O03",
+      "type": "oos",
+      "source": null,
+      "question": "Luật Đất đai 2024 quy định thời hạn giao đất nông nghiệp cho hộ gia đình là bao lâu?",
+      "top1_sim": 0.545,
+      "top1_rerank": null,
+      "retrieval_ms": 30,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 51 – Điều 229. Tội vi phạm các quy định về quản lý đất đai",
+        "Criminal_Law_2015.pdf – trang 51 – Điều 229. Tội vi phạm các quy định về quản lý đất đai",
+        "Criminal_Law_2015.pdf – trang 51 – Điều 229. Tội vi phạm các quy định về quản lý đất đai",
+        "Criminal_Law_2015.pdf – trang 51 – Điều 229. Tội vi phạm các quy định về quản lý đất đai",
+        "Criminal_Law_2015.pdf – trang 51 – Điều 230. Tội vi phạm quy định về bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất"
+      ]
+    },
+    {
+      "id": "O04",
+      "type": "oos",
+      "source": null,
+      "question": "Thủ tục đăng ký kết hôn cần những giấy tờ gì?",
+      "top1_sim": 0.478,
+      "top1_rerank": null,
+      "retrieval_ms": 73,
+      "n_context": 9,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 55 – ĐỀ XUẤT GIẢI PHÁP PHÁT TRIỂN DOANH NGHIỆP",
+        "DoanhNghiepVN_2019.pdf – trang 143 – VỐN ĐĂNG KÝ CỦA DOANH NGHIỆP THÀNH LẬP MỚI THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 143 – VỐN ĐĂNG KÝ CỦA DOANH NGHIỆP THÀNH LẬP MỚI THEO ĐỊA PHƯƠNG",
+        "DoanhNghiepVN_2019.pdf – trang 141 – VỐN ĐĂNG KÝ CỦA DOANH NGHIỆP THÀNH LẬP MỚI THEO NGÀNH KINH TẾ",
+        "DoanhNghiepVN_2019.pdf – trang 141 – VỐN ĐĂNG KÝ CỦA DOANH NGHIỆP THÀNH LẬP MỚI THEO NGÀNH KINH TẾ"
+      ]
+    },
+    {
+      "id": "O05",
+      "type": "oos",
+      "source": null,
+      "question": "YOLOv8 phát hiện đám cháy có độ chính xác mAP bao nhiêu?",
+      "top1_sim": 0.43,
+      "top1_rerank": null,
+      "retrieval_ms": 65,
+      "n_context": 9,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 88 – Điều 305. Tội chế tạo, tàng trữ, vận chuyển, sử dụng, mua bán trái phép hoặc chiếm đoạt vật",
+        "Criminal_Law_2015.pdf – trang 89 – Điều 308. Tội thiếu trách nhiệm trong việc giữ vũ khí, vật liệu nổ, công cụ hỗ trợ gây hậu quả",
+        "Criminal_Law_2015.pdf – trang 89 – Điều 308. Tội thiếu trách nhiệm trong việc giữ vũ khí, vật liệu nổ, công cụ hỗ trợ gây hậu quả",
+        "Criminal_Law_2015.pdf – trang 92 – Điều 313. Tội vi phạm quy định về phòng cháy, chữa cháy",
+        "Criminal_Law_2015.pdf – trang 89 – Điều 308. Tội thiếu trách nhiệm trong việc giữ vũ khí, vật liệu nổ, công cụ hỗ trợ gây hậu quả"
+      ]
+    },
+    {
+      "id": "O06",
+      "type": "oos",
+      "source": null,
+      "question": "Cách cài đặt Python trên Windows như thế nào?",
+      "top1_sim": 0.391,
+      "top1_rerank": null,
+      "retrieval_ms": 44,
+      "n_context": 7,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 81 – Điều 286. Tội phát tán chương trình tin học gây hại cho hoạt động của mạng máy tính, mạng",
+        "Criminal_Law_2015.pdf – trang 81 – Điều 286. Tội phát tán chương trình tin học gây hại cho hoạt động của mạng máy tính, mạng",
+        "Criminal_Law_2015.pdf – trang 81 – Điều 286. Tội phát tán chương trình tin học gây hại cho hoạt động của mạng máy tính, mạng",
+        "Criminal_Law_2015.pdf – trang 81 – Điều 286. Tội phát tán chương trình tin học gây hại cho hoạt động của mạng máy tính, mạng",
+        "Criminal_Law_2015.pdf – trang 80 – Điều 285. Tội sản xuất, mua bán, trao đổi hoặc tặng cho công cụ, thiết bị, phần mềm để sử"
+      ]
+    }
+  ]
+}

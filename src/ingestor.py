@@ -1,9 +1,9 @@
-"""Ingest ONE file already saved on disk, reporting progress as it goes.
+"""Nạp MỘT file đã lưu trên đĩa vào hệ thống, vừa làm vừa báo tiến độ.
 
-`ingest.py` (the CLI) embeds an entire folder in a single batch call — fine for a
-one-off bulk load, but useless for a progress bar. This module re-uses the same
-load -> chunk -> embed -> store pipeline, just broken into small steps so each
-one can be reported back to the caller (the web upload endpoint) as it happens.
+`ingest.py` (chạy bằng dòng lệnh) embedding cả thư mục trong một lần gọi — hợp với việc
+nạp hàng loạt một lần, nhưng không làm được thanh tiến độ. Module này dùng lại đúng
+quy trình đọc -> cắt chunk -> embedding -> lưu, chỉ chia thành các bước nhỏ để mỗi bước
+có thể báo ngược cho nơi gọi (chức năng upload của web) ngay khi nó xảy ra.
 """
 
 from __future__ import annotations
@@ -15,28 +15,30 @@ from . import config, embedder, vector_store
 from .chunker import chunk_blocks
 from .loader import load_document
 
-# Smaller than ingest.py's implicit batch: the point here is frequent progress
-# updates, not raw throughput. embed_documents() also accepts a batch_size, so
-# we hand it exactly the slice we're already iterating.
+# Nhỏ hơn mức gộp ngầm định của ingest.py: mục đích ở đây là cập nhật tiến độ thường xuyên,
+# không phải tốc độ tối đa. embed_documents() cũng nhận batch_size nên ta đưa đúng lát
+# cắt mà vòng lặp đang xử lý.
 EMBED_BATCH_SIZE = 8
 
 
 class ProgressEvent(TypedDict, total=False):
+    """Một thông báo tiến độ gửi cho giao diện web."""
     stage: str  # "loading" | "chunking" | "embedding" | "storing" | "done" | "error"
     message: str
-    progress: float  # 0..100, only set during "embedding"
+    progress: float  # 0..100, chỉ có trong giai đoạn "embedding"
     chunks_created: int
     filename: str
 
 
 def ingest_path(path: Path) -> Iterator[ProgressEvent]:
-    """Load, chunk, embed and store one file, yielding a ProgressEvent per step.
+    """Đọc, cắt chunk, embedding và lưu một file; mỗi bước `yield` ra một ProgressEvent.
 
-    The caller (api.py) is responsible for having already saved `path` to disk
-    (usually under config.DOCUMENTS_DIR) before calling this.
+    Nơi gọi (api.py) phải lưu `path` xuống đĩa trước (thường vào config.DOCUMENTS_DIR)
+    rồi mới gọi hàm này.
     """
     filename = path.name
 
+    # Bước 1: đọc file thành các block văn bản (xem loader.py)
     yield {"stage": "loading", "message": f"Đang đọc {filename}..."}
     try:
         blocks = load_document(path)
@@ -48,6 +50,7 @@ def ingest_path(path: Path) -> Iterator[ProgressEvent]:
         yield {"stage": "error", "message": f"{filename} không có nội dung đọc được."}
         return
 
+    # Bước 2: cắt thành các chunk (xem chunker.py)
     yield {
         "stage": "chunking",
         "message": f"Đã đọc {len(blocks)} trang, đang cắt chunk...",
@@ -57,6 +60,7 @@ def ingest_path(path: Path) -> Iterator[ProgressEvent]:
         yield {"stage": "error", "message": f"Không tạo được chunk nào từ {filename}."}
         return
 
+    # Bước 3: embedding từng lô nhỏ, sau mỗi lô báo phần trăm tiến độ
     total = len(chunks)
     yield {
         "stage": "embedding",
@@ -76,9 +80,10 @@ def ingest_path(path: Path) -> Iterator[ProgressEvent]:
             "progress": round(done / total * 100, 1),
         }
 
+    # Bước 4: lưu chunk + vector vào ChromaDB
     yield {"stage": "storing", "message": "Đang lưu vào vector database..."}
-    # Replace, don't append: a file uploaded twice (or edited and uploaded again)
-    # must not leave its old chunks behind.
+    # Thay thế chứ không nối thêm: một file upload hai lần (hoặc sửa rồi upload lại)
+    # không được để lại các chunk cũ trong database.
     vector_store.delete_source(filename)
     vector_store.add_chunks(chunks, vectors)
 

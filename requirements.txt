@@ -15,6 +15,7 @@ chromadb>=1.0.0
 
 # --- LLM ---
 google-genai>=1.2.0
+httpx>=0.27.0             # talks to the local Ollama server (offline mode)
 
 # --- Web API ---
 fastapi>=0.115.0

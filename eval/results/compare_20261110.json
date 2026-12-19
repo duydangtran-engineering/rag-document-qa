@@ -1,0 +1,611 @@
+{
+  "b0_coban": {
+    "n": 51,
+    "k": 5,
+    "hit1": 30,
+    "hit3": 38,
+    "hitk": 40,
+    "mrr": 0.677,
+    "ctx": 40,
+    "avg_ms": 24,
+    "vram_mb": 2176,
+    "chunks": 3161,
+    "vec_hitk": 40,
+    "oos_blocked": 0,
+    "oos_n": 6,
+    "false_block": 0,
+    "in_n": 53,
+    "avg_ctx": 5.0,
+    "by_type": {
+      "fact": [
+        25,
+        23,
+        23
+      ],
+      "paraphrase": [
+        5,
+        5,
+        5
+      ],
+      "casual": [
+        4,
+        2,
+        2
+      ],
+      "abbreviation": [
+        3,
+        2,
+        2
+      ],
+      "table": [
+        5,
+        3,
+        3
+      ],
+      "list": [
+        3,
+        3,
+        3
+      ],
+      "article": [
+        1,
+        1,
+        1
+      ],
+      "cross_chunk": [
+        1,
+        1,
+        1
+      ],
+      "multi": [
+        4,
+        0,
+        0
+      ]
+    },
+    "by_src": {
+      "baocao_chinhsach_bhxh.pdf": [
+        13,
+        12,
+        12
+      ],
+      "Criminal_Law_2015.pdf": [
+        16,
+        14,
+        14
+      ],
+      "DoanhNghiepVN_2019.pdf": [
+        20,
+        14,
+        14
+      ],
+      "-": [
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "b1_lamsach": {
+    "n": 51,
+    "k": 5,
+    "hit1": 26,
+    "hit3": 37,
+    "hitk": 39,
+    "mrr": 0.632,
+    "ctx": 39,
+    "avg_ms": 24,
+    "vram_mb": 2176,
+    "chunks": 3543,
+    "vec_hitk": 39,
+    "oos_blocked": 0,
+    "oos_n": 6,
+    "false_block": 0,
+    "in_n": 53,
+    "avg_ctx": 5.0,
+    "by_type": {
+      "fact": [
+        25,
+        20,
+        20
+      ],
+      "paraphrase": [
+        5,
+        5,
+        5
+      ],
+      "casual": [
+        4,
+        3,
+        3
+      ],
+      "abbreviation": [
+        3,
+        2,
+        2
+      ],
+      "table": [
+        5,
+        4,
+        4
+      ],
+      "list": [
+        3,
+        3,
+        3
+      ],
+      "article": [
+        1,
+        1,
+        1
+      ],
+      "cross_chunk": [
+        1,
+        1,
+        1
+      ],
+      "multi": [
+        4,
+        0,
+        0
+      ]
+    },
+    "by_src": {
+      "baocao_chinhsach_bhxh.pdf": [
+        13,
+        10,
+        10
+      ],
+      "Criminal_Law_2015.pdf": [
+        16,
+        14,
+        14
+      ],
+      "DoanhNghiepVN_2019.pdf": [
+        20,
+        15,
+        15
+      ],
+      "-": [
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "b2_truyvan": {
+    "n": 51,
+    "k": 5,
+    "hit1": 26,
+    "hit3": 37,
+    "hitk": 41,
+    "mrr": 0.634,
+    "ctx": 44,
+    "avg_ms": 69,
+    "vram_mb": 2176,
+    "chunks": 3543,
+    "vec_hitk": 39,
+    "oos_blocked": 0,
+    "oos_n": 6,
+    "false_block": 0,
+    "in_n": 53,
+    "avg_ctx": 9.474576271186441,
+    "by_type": {
+      "fact": [
+        25,
+        20,
+        20
+      ],
+      "paraphrase": [
+        5,
+        5,
+        5
+      ],
+      "casual": [
+        4,
+        3,
+        3
+      ],
+      "abbreviation": [
+        3,
+        3,
+        3
+      ],
+      "table": [
+        5,
+        4,
+        4
+      ],
+      "list": [
+        3,
+        3,
+        3
+      ],
+      "article": [
+        1,
+        1,
+        1
+      ],
+      "cross_chunk": [
+        1,
+        1,
+        1
+      ],
+      "multi": [
+        4,
+        1,
+        4
+      ]
+    },
+    "by_src": {
+      "baocao_chinhsach_bhxh.pdf": [
+        13,
+        11,
+        11
+      ],
+      "Criminal_Law_2015.pdf": [
+        16,
+        14,
+        15
+      ],
+      "DoanhNghiepVN_2019.pdf": [
+        20,
+        15,
+        16
+      ],
+      "-": [
+        2,
+        1,
+        2
+      ]
+    }
+  },
+  "b3_hientai": {
+    "n": 51,
+    "k": 5,
+    "hit1": 28,
+    "hit3": 41,
+    "hitk": 44,
+    "mrr": 0.682,
+    "ctx": 48,
+    "avg_ms": 304,
+    "vram_mb": 3437,
+    "chunks": 3543,
+    "vec_hitk": 39,
+    "oos_blocked": 6,
+    "oos_n": 6,
+    "false_block": 1,
+    "in_n": 53,
+    "avg_ctx": 8.525423728813559,
+    "by_type": {
+      "fact": [
+        25,
+        23,
+        23
+      ],
+      "paraphrase": [
+        5,
+        5,
+        5
+      ],
+      "casual": [
+        4,
+        3,
+        3
+      ],
+      "abbreviation": [
+        3,
+        3,
+        3
+      ],
+      "table": [
+        5,
+        5,
+        5
+      ],
+      "list": [
+        3,
+        3,
+        3
+      ],
+      "article": [
+        1,
+        1,
+        1
+      ],
+      "cross_chunk": [
+        1,
+        1,
+        1
+      ],
+      "multi": [
+        4,
+        0,
+        4
+      ]
+    },
+    "by_src": {
+      "baocao_chinhsach_bhxh.pdf": [
+        13,
+        12,
+        12
+      ],
+      "Criminal_Law_2015.pdf": [
+        16,
+        15,
+        16
+      ],
+      "DoanhNghiepVN_2019.pdf": [
+        20,
+        17,
+        18
+      ],
+      "-": [
+        2,
+        0,
+        2
+      ]
+    }
+  },
+  "b4_hybrid": {
+    "n": 51,
+    "k": 5,
+    "hit1": 31,
+    "hit3": 44,
+    "hitk": 48,
+    "mrr": 0.75,
+    "ctx": 51,
+    "avg_ms": 327,
+    "vram_mb": 3437,
+    "chunks": 3543,
+    "vec_hitk": 39,
+    "oos_blocked": 6,
+    "oos_n": 6,
+    "false_block": 0,
+    "in_n": 53,
+    "avg_ctx": 8.677966101694915,
+    "by_type": {
+      "fact": [
+        25,
+        25,
+        25
+      ],
+      "paraphrase": [
+        5,
+        5,
+        5
+      ],
+      "casual": [
+        4,
+        4,
+        4
+      ],
+      "abbreviation": [
+        3,
+        3,
+        3
+      ],
+      "table": [
+        5,
+        5,
+        5
+      ],
+      "list": [
+        3,
+        3,
+        3
+      ],
+      "article": [
+        1,
+        1,
+        1
+      ],
+      "cross_chunk": [
+        1,
+        1,
+        1
+      ],
+      "multi": [
+        4,
+        1,
+        4
+      ]
+    },
+    "by_src": {
+      "baocao_chinhsach_bhxh.pdf": [
+        13,
+        13,
+        13
+      ],
+      "Criminal_Law_2015.pdf": [
+        16,
+        15,
+        16
+      ],
+      "DoanhNghiepVN_2019.pdf": [
+        20,
+        19,
+        20
+      ],
+      "-": [
+        2,
+        1,
+        2
+      ]
+    }
+  },
+  "e5_b2_norerank": {
+    "n": 51,
+    "k": 5,
+    "hit1": 24,
+    "hit3": 36,
+    "hitk": 42,
+    "mrr": 0.617,
+    "ctx": 45,
+    "avg_ms": 70,
+    "vram_mb": 2146,
+    "chunks": 3543,
+    "vec_hitk": 42,
+    "oos_blocked": 0,
+    "oos_n": 6,
+    "false_block": 0,
+    "in_n": 53,
+    "avg_ctx": 9.559322033898304,
+    "by_type": {
+      "fact": [
+        25,
+        23,
+        23
+      ],
+      "paraphrase": [
+        5,
+        5,
+        5
+      ],
+      "casual": [
+        4,
+        4,
+        4
+      ],
+      "abbreviation": [
+        3,
+        2,
+        2
+      ],
+      "table": [
+        5,
+        2,
+        2
+      ],
+      "list": [
+        3,
+        3,
+        3
+      ],
+      "article": [
+        1,
+        1,
+        1
+      ],
+      "cross_chunk": [
+        1,
+        1,
+        1
+      ],
+      "multi": [
+        4,
+        1,
+        4
+      ]
+    },
+    "by_src": {
+      "baocao_chinhsach_bhxh.pdf": [
+        13,
+        11,
+        11
+      ],
+      "Criminal_Law_2015.pdf": [
+        16,
+        14,
+        15
+      ],
+      "DoanhNghiepVN_2019.pdf": [
+        20,
+        16,
+        17
+      ],
+      "-": [
+        2,
+        1,
+        2
+      ]
+    }
+  },
+  "e5_b3": {
+    "n": 51,
+    "k": 5,
+    "hit1": 32,
+    "hit3": 44,
+    "hitk": 46,
+    "mrr": 0.75,
+    "ctx": 49,
+    "avg_ms": 292,
+    "vram_mb": 3405,
+    "chunks": 3543,
+    "vec_hitk": 42,
+    "oos_blocked": 6,
+    "oos_n": 6,
+    "false_block": 0,
+    "in_n": 53,
+    "avg_ctx": 8.542372881355933,
+    "by_type": {
+      "fact": [
+        25,
+        25,
+        25
+      ],
+      "paraphrase": [
+        5,
+        4,
+        4
+      ],
+      "casual": [
+        4,
+        4,
+        4
+      ],
+      "abbreviation": [
+        3,
+        3,
+        3
+      ],
+      "table": [
+        5,
+        4,
+        4
+      ],
+      "list": [
+        3,
+        3,
+        3
+      ],
+      "article": [
+        1,
+        1,
+        1
+      ],
+      "cross_chunk": [
+        1,
+        1,
+        1
+      ],
+      "multi": [
+        4,
+        1,
+        4
+      ]
+    },
+    "by_src": {
+      "baocao_chinhsach_bhxh.pdf": [
+        13,
+        13,
+        13
+      ],
+      "Criminal_Law_2015.pdf": [
+        16,
+        15,
+        16
+      ],
+      "DoanhNghiepVN_2019.pdf": [
+        20,
+        17,
+        18
+      ],
+      "-": [
+        2,
+        1,
+        2
+      ]
+    }
+  }
+}

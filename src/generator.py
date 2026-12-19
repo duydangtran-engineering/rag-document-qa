@@ -1,17 +1,20 @@
-"""Answer generation with Gemini, tightly grounded on the retrieved chunks.
+"""Sinh câu trả lời (bằng Gemini API hoặc model Ollama chạy trên máy), bám chặt vào các đoạn tài liệu đã tìm được.
 
-The whole value of a RAG system is that it refuses to invent things.
-The system prompt below is the main defence against that, so treat it as
-production code, not decoration.
+LLM_PROVIDER=gemini (mặc định) dùng Gemini API; LLM_PROVIDER=ollama giữ mọi thứ trên
+máy này (xem llm_ollama.py). Các ghi chú về dự phòng/thử lại bên dưới mô tả nhánh Gemini.
 
-Resilience, because the free tier is small and Google is sometimes overloaded:
-  - MODEL FALLBACK: GEMINI_MODEL first, then each of GEMINI_FALLBACK_MODELS.
-    Every model has its OWN free quota, so when one hits 429 the next one
-    usually still works. A model that ran out is skipped until its quota resets.
-  - RETRY: a 503/overload is retried with backoff (2 s, 5 s) before moving on
-    to the next model — in the streaming path too.
-  - ANSWER CACHE: the same question over the same retrieved passages returns the
-    stored answer instantly and costs no request (see answer_cache.py).
+Toàn bộ giá trị của một hệ thống RAG là ở chỗ nó từ chối bịa ra điều không có.
+System prompt (SYSTEM_PROMPT) bên dưới là hàng rào phòng thủ chính cho việc đó, nên hãy
+coi nó như code thật chứ không phải phần trang trí.
+
+Độ bền khi gặp sự cố, vì gói miễn phí nhỏ và đôi khi Google bị quá tải:
+  - DỰ PHÒNG MODEL: thử GEMINI_MODEL trước, rồi lần lượt từng model trong GEMINI_FALLBACK_MODELS.
+    Mỗi model có quota miễn phí RIÊNG, nên khi một model dính lỗi 429 (hết quota)
+    thì model kế tiếp thường vẫn dùng được. Model đã hết quota bị bỏ qua cho đến khi quota được đặt lại.
+  - THỬ LẠI: lỗi 503/quá tải được thử lại có chờ (2 giây, 5 giây) trước khi chuyển
+    sang model kế tiếp — cả trong luồng trả lời từng chữ (streaming).
+  - CACHE CÂU TRẢ LỜI: cùng một câu hỏi trên cùng các đoạn tài liệu đã tìm được thì trả về
+    câu trả lời đã lưu ngay lập tức và không tốn lượt gọi nào (xem answer_cache.py).
 """
 
 from __future__ import annotations
@@ -25,9 +28,12 @@ from functools import lru_cache
 from google import genai
 from google.genai import types
 
-from . import answer_cache, config
+from . import answer_cache, config, llm_ollama
 from .retriever import RetrievedChunk, build_context
 
+# SYSTEM_PROMPT: chỉ dẫn gửi cho LLM, quy định nó phải trả lời thế nào
+# (chỉ dựa vào tài liệu, ghi trích dẫn [n], không biết thì từ chối, không dùng LaTeX...).
+# Sửa các quy tắc ở đây là cách trực tiếp nhất để thay đổi hành vi của câu trả lời.
 SYSTEM_PROMPT = """Bạn là trợ lý tra cứu tài liệu nội bộ. Nhiệm vụ của bạn là trả lời câu hỏi CHỈ dựa trên các đoạn trích được cung cấp.
 
 QUY TẮC BẮT BUỘC:
@@ -40,6 +46,7 @@ QUY TẮC BẮT BUỘC:
 7. TUYỆT ĐỐI KHÔNG dùng cú pháp LaTeX khi viết công thức (không dùng $, \\frac, \\text, \\times, ^, _, {}...), kể cả khi tài liệu gốc trình bày công thức bằng LaTeX. Giao diện hiển thị chỉ hiểu văn bản thường và Markdown cơ bản (in đậm, danh sách), không hiểu LaTeX. Hãy viết công thức bằng ký hiệu thường: phân số viết dạng "a / b" hoặc "a chia cho b", nhân dùng "x" hoặc "*", luỹ thừa viết "a^2" thành "a mũ 2" hoặc "a bình phương". Ví dụ: viết "Precision = TP / (TP + FP)" thay vì "$\\text{Precision} = \\frac{TP}{TP+FP}$".
 8. Nếu câu hỏi yêu cầu tóm tắt, liệt kê toàn bộ, hoặc tổng hợp cả tài liệu, hãy mở đầu bằng đúng một câu: "Tóm tắt dựa trên các đoạn liên quan nhất tìm được, có thể chưa bao quát toàn bộ tài liệu." rồi mới trả lời."""
 
+# USER_TEMPLATE: khuôn tin nhắn người dùng gửi LLM; {context} = các đoạn tài liệu, {question} = câu hỏi.
 USER_TEMPLATE = """TÀI LIỆU THAM KHẢO:
 {context}
 
@@ -47,9 +54,9 @@ CÂU HỎI: {question}
 
 Trả lời dựa hoàn toàn trên tài liệu trên, có trích dẫn [số nguồn]."""
 
-# Shown when retrieval found nothing relevant enough (including questions that
-# the reranker threshold rejected as out of scope). Written for the END USER —
-# the "run python ingest.py" hint for an empty database lives in api.py.
+# Hiển thị khi tìm kiếm không thấy đoạn nào đủ liên quan (kể cả câu hỏi mà ngưỡng
+# của reranker đã loại vì nằm ngoài phạm vi). Viết cho NGƯỜI DÙNG CUỐI đọc —
+# lời nhắc "chạy python ingest.py" khi database rỗng nằm trong api.py.
 NO_CONTEXT_ANSWER = (
     "Tôi không tìm thấy thông tin liên quan trong các tài liệu đã nạp. "
     "Câu hỏi có thể nằm ngoài phạm vi tài liệu; bạn thử diễn đạt lại cụ thể hơn."
@@ -57,9 +64,9 @@ NO_CONTEXT_ANSWER = (
 
 
 class FriendlyError(RuntimeError):
-    """An error whose message is already written for the end user.
+    """Lỗi mà thông báo đã được viết sẵn cho người dùng cuối đọc.
 
-    `status` is the HTTP status the web API should answer with."""
+    `status` là mã HTTP mà web API sẽ trả về."""
 
     def __init__(self, message: str, status: int = 500):
         super().__init__(message)
@@ -68,24 +75,28 @@ class FriendlyError(RuntimeError):
 
 @lru_cache(maxsize=1)
 def get_client() -> genai.Client:
+    """Tạo (một lần) đối tượng kết nối tới Gemini bằng GEMINI_API_KEY trong .env."""
     if not config.GEMINI_API_KEY:
         raise RuntimeError(
             "Chưa có GEMINI_API_KEY. Hãy tạo file .env từ .env.example và điền key "
             "lấy tại https://aistudio.google.com/apikey"
         )
-    return genai.Client(api_key=config.GEMINI_API_KEY)
+    # timeout 180 s (tính bằng ms): Google quá tải đôi khi giữ kết nối mãi không trả lời;
+    # có timeout thì câu đó báo lỗi và chương trình chạy tiếp thay vì treo.
+    return genai.Client(api_key=config.GEMINI_API_KEY,
+                        http_options=types.HttpOptions(timeout=180_000))
 
 
 # ---------------------------------------------------------------------------
-# Model fallback bookkeeping
+# Sổ theo dõi dự phòng model (model nào đang bị khoá vì hết quota)
 # ---------------------------------------------------------------------------
 
 _lock = threading.Lock()
-_blocked_until: dict[str, float] = {}  # model -> time.time() when it may be tried again
+_blocked_until: dict[str, float] = {}  # model -> thời điểm (time.time()) được phép thử lại
 
 
 def candidate_models() -> list[str]:
-    """Models to try, in order, skipping those whose quota is known to be spent."""
+    """Danh sách model sẽ thử theo thứ tự, bỏ qua những model đã biết là hết quota."""
     now = time.time()
     ordered = [config.GEMINI_MODEL] + [m for m in config.GEMINI_FALLBACK_MODELS
                                        if m != config.GEMINI_MODEL]
@@ -95,75 +106,79 @@ def candidate_models() -> list[str]:
 
 
 def _block(model: str, exc: Exception) -> None:
-    """Remember not to call `model` again until its limit has probably reset."""
+    """Ghi nhớ đừng gọi `model` nữa cho đến khi giới hạn của nó có lẽ đã được đặt lại."""
     message = str(exc)
     if "404" in message or "NOT_FOUND" in message:
-        seconds = 24 * 3600          # Model retired / not available for this key.
+        seconds = 24 * 3600          # Model đã bị khai tử / không dùng được với key này.
     elif "PerDay" in message:
-        seconds = 6 * 3600           # Daily quota: pointless to retry within minutes.
+        seconds = 6 * 3600           # Hết quota theo NGÀY: thử lại sau vài phút cũng vô ích.
     else:
         delay = re.search(r"retry in ([\d.]+)s", message)
-        seconds = float(delay.group(1)) + 1 if delay else 60  # Per-minute limit.
+        seconds = float(delay.group(1)) + 1 if delay else 60  # Giới hạn theo phút.
     with _lock:
         _blocked_until[model] = time.time() + seconds
 
 
 def _is_quota(exc: Exception) -> bool:
+    """Lỗi hết hạn mức (HTTP 429)?"""
     message = str(exc)
     return "429" in message or "RESOURCE_EXHAUSTED" in message
 
 
 def _is_not_found(exc: Exception) -> bool:
+    """Lỗi model không tồn tại (HTTP 404)?"""
     message = str(exc)
     return "404" in message or "NOT_FOUND" in message
 
 
 def _is_invalid_argument(exc: Exception) -> bool:
-    """True when Gemini rejected a field in the config rather than the request itself."""
+    """True khi Gemini từ chối một trường trong cấu hình chứ không phải từ chối cả yêu cầu."""
     if _is_quota(exc) or _is_not_found(exc):
-        return False  # A 429 message can contain "400" inside a number.
+        return False  # Thông báo lỗi 429 có thể chứa "400" nằm trong một con số.
     message = str(exc)
     return "INVALID_ARGUMENT" in message or bool(re.match(r"^400\b", message))
 
 
-# Server-side hiccups, not our fault and not our quota. Unlike 404 (wrong model)
-# or 429 (out of quota), these clear up on their own — so we wait and retry.
+# Trục trặc phía máy chủ, không phải lỗi của ta cũng không phải hết quota. Khác với 404 (sai model)
+# hay 429 (hết quota), những lỗi này tự hết — nên ta chờ rồi thử lại.
 TRANSIENT_STATUS = re.compile(r"^(500|502|503|504)\b")
 TRANSIENT_NAMES = ("UNAVAILABLE", "INTERNAL", "DEADLINE_EXCEEDED", "overloaded")
 
 
 def _is_transient(exc: Exception) -> bool:
+    """Lỗi tạm thời phía Google (500/502/503/504, quá tải)?"""
     message = str(exc)
     return bool(TRANSIENT_STATUS.match(message)) or any(n in message for n in TRANSIENT_NAMES)
 
 
-RETRY_DELAYS = (2.0, 5.0)  # waits before the 2nd and 3rd attempt, FIRST model only
-# When Google is overloaded it usually is for every model at once. Trying all of
-# them with retries made the user wait ~50 s for the same error, so stop after
-# this many models have answered "overloaded".
+RETRY_DELAYS = (2.0, 5.0)  # chờ trước lần thử thứ 2 và thứ 3, CHỈ với model đầu tiên
+# Khi Google quá tải thì thường là quá tải với mọi model cùng lúc. Thử hết từng model kèm thử lại
+# khiến người dùng phải đợi ~50 giây để nhận cùng một lỗi, nên dừng sau khi có
+# chừng này model báo "quá tải".
 MAX_OVERLOADED_MODELS = 3
 
 
 # ---------------------------------------------------------------------------
-# Per-model "which optional config fields does it accept" profile
+# Hồ sơ theo từng model: "model này chấp nhận những trường cấu hình tuỳ chọn nào"
 # ---------------------------------------------------------------------------
 
 PROFILE_PATH = config.STORAGE_DIR / "model_profile.json"
-PROFILE_VERSION = 2  # Bump whenever the list returned by _attempts() changes.
+PROFILE_VERSION = 2  # Tăng số này mỗi khi danh sách do _attempts() trả về thay đổi.
 
 
 def _read_profiles() -> dict:
+    """Đọc file hồ sơ model; sai phiên bản hoặc không đọc được thì coi như chưa có gì."""
     try:
         data = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
     except Exception:
         return {"_version": PROFILE_VERSION}
     if data.get("_version") != PROFILE_VERSION:
-        return {"_version": PROFILE_VERSION}  # Config list changed: probe again.
+        return {"_version": PROFILE_VERSION}  # Danh sách cấu hình đã đổi: dò lại từ đầu.
     return data
 
 
 def _load_profile(model: str) -> int:
-    """Index of the config that last worked for this model (0 if unknown)."""
+    """Số thứ tự cấu hình đã chạy được lần trước cho model này (0 nếu chưa biết)."""
     try:
         return max(0, int(_read_profiles().get(model, 0)))
     except Exception:
@@ -171,6 +186,7 @@ def _load_profile(model: str) -> int:
 
 
 def _save_profile(model: str, index: int) -> None:
+    """Lưu lại cấu hình nào chạy được với model này, để lần sau khỏi phải thử lại từ đầu."""
     with _lock:
         profiles = _read_profiles()
         if profiles.get(model) == index:
@@ -180,36 +196,36 @@ def _save_profile(model: str, index: int) -> None:
             PROFILE_PATH.parent.mkdir(parents=True, exist_ok=True)
             PROFILE_PATH.write_text(json.dumps(profiles, indent=2), encoding="utf-8")
         except Exception:
-            pass  # A cache we cannot write is not worth failing the answer over.
+            pass  # Không ghi được cache thì cũng không đáng để làm hỏng câu trả lời.
 
 
 def _attempts() -> list[dict]:
-    """Richest config first; drop one optional field per retry.
+    """Cấu hình đầy đủ nhất xếp trước; mỗi lần thử lại thì bỏ bớt một trường tuỳ chọn.
 
-    Which fields a model accepts changes over time, and a rejected field comes
-    back as a bare "400 INVALID_ARGUMENT" that names nothing.
+    Trường nào được model chấp nhận thì thay đổi theo thời gian, và một trường bị từ chối
+    chỉ trả về lỗi trống trơn "400 INVALID_ARGUMENT" mà không nói trường nào.
     """
     base = dict(
         system_instruction=SYSTEM_PROMPT,
-        temperature=0.1,  # Low: we want faithful extraction, not creativity.
+        temperature=0.1,  # Thấp: ta muốn trích xuất trung thực, không cần sáng tạo.
         max_output_tokens=4096,
     )
     return [
-        # No tools -> no automatic function calling; no hidden "thinking" tokens,
-        # which are billed against max_output_tokens and can leave an empty answer.
+        # Không dùng công cụ -> tắt tự gọi hàm; tắt cả token "suy nghĩ" ẩn,
+        # vì chúng bị tính vào max_output_tokens và có thể làm câu trả lời bị rỗng.
         {**base,
          "automatic_function_calling": types.AutomaticFunctionCallingConfig(disable=True),
          "thinking_config": types.ThinkingConfig(thinking_budget=0)},
-        # Newer models refuse to switch thinking off, but accept "think as little
-        # as possible". Without this they think at full depth: measured 15-25 s
-        # for answers that otherwise take ~4 s.
+        # Model mới từ chối tắt hẳn bước suy nghĩ nhưng chấp nhận "suy nghĩ ít nhất có thể".
+        # Không có cấu hình này chúng suy nghĩ hết cỡ: đo được 15-25 giây
+        # cho những câu trả lời vốn chỉ mất ~4 giây.
         {**base,
          "automatic_function_calling": types.AutomaticFunctionCallingConfig(disable=True),
          "thinking_config": types.ThinkingConfig(thinking_level=types.ThinkingLevel.MINIMAL)},
         {**base,
          "automatic_function_calling": types.AutomaticFunctionCallingConfig(disable=True),
          "thinking_config": types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW)},
-        # Keep only the AFC switch; the model thinks as it likes.
+        # Chỉ giữ công tắc tắt tự gọi hàm; model muốn suy nghĩ bao nhiêu tuỳ ý.
         {**base,
          "automatic_function_calling": types.AutomaticFunctionCallingConfig(disable=True)},
         base,
@@ -217,38 +233,85 @@ def _attempts() -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# Public API
+# Các hàm chính (api.py và các script đánh giá gọi những hàm này)
 # ---------------------------------------------------------------------------
 
+def _resolve(llm: str | None) -> tuple[str, str]:
+    """Đổi lựa chọn trên web thành (provider, model Ollama).
+
+    llm = None             -> theo .env (LLM_PROVIDER, OLLAMA_MODEL)
+    llm = "gemini"         -> Gemini API
+    llm = "ollama/<model>" -> Ollama với đúng model đó
+    """
+    if not llm:
+        return config.LLM_PROVIDER, config.OLLAMA_MODEL
+    if llm.startswith("ollama/"):
+        return "ollama", llm.split("/", 1)[1]
+    return "gemini", config.OLLAMA_MODEL
+
+
+def _cache_salt(provider: str, ollama_model: str) -> str:
+    """Một phần của khoá cache: cùng một câu hỏi nhưng do provider/model khác trả lời thì không được trùng khoá."""
+    if provider == "ollama":
+        return f"ollama:{ollama_model}|{SYSTEM_PROMPT}"
+    return SYSTEM_PROMPT
+
+
+def _stream_ollama(question, chunks, info, use_cache, model):
+    """Nhánh Ollama của generate_answer_stream (model chạy trên máy, không có chuỗi dự phòng)."""
+    prompt = USER_TEMPLATE.format(context=build_context(chunks), question=question)
+    pieces: list[str] = []
+    try:
+        for text in llm_ollama.stream_chat(SYSTEM_PROMPT, prompt, model=model):
+            pieces.append(text)
+            yield text
+    except llm_ollama.OllamaError as exc:
+        raise FriendlyError(str(exc), status=exc.status) from exc
+    info["model"] = f"ollama/{model}"
+    answer = "".join(pieces)
+    if pieces and use_cache and not is_refusal(answer):
+        answer_cache.put(question, chunks, answer, info["model"], salt=_cache_salt("ollama", model))
+
+
 def generate_answer(question: str, chunks: list[RetrievedChunk],
-                    info: dict | None = None, use_cache: bool = True) -> str:
-    """Full answer as one string. `info` (optional) receives {"model", "cached"}."""
-    return "".join(generate_answer_stream(question, chunks, info=info, use_cache=use_cache))
+                    info: dict | None = None, use_cache: bool = True, llm: str | None = None) -> str:
+    """Toàn bộ câu trả lời dưới dạng một chuỗi. `info` (không bắt buộc) sẽ nhận {"model", "cached"}."""
+    return "".join(generate_answer_stream(question, chunks, info=info, use_cache=use_cache, llm=llm))
 
 
 def generate_answer_stream(question: str, chunks: list[RetrievedChunk],
-                           info: dict | None = None, use_cache: bool = True):
-    """Yield the answer text as Gemini produces it.
+                           info: dict | None = None, use_cache: bool = True, llm: str | None = None):
+    """Trả về (yield) câu trả lời từng mẩu một ngay khi Gemini sinh ra.
 
-    Fallbacks (next config, retry, next model) happen only WHILE NOTHING HAS BEEN
-    SENT yet. Once the first piece of text is out we are committed to that call.
-    `info`, if given, is filled with the model that answered and whether it came
-    from the cache — the web UI shows both.
+    Các bước dự phòng (cấu hình kế tiếp, thử lại, model kế tiếp) chỉ xảy ra KHI CHƯA GỬI
+    GÌ RA. Một khi mẩu chữ đầu tiên đã đi ra thì ta gắn chặt với lần gọi đó.
+    `info`, nếu được truyền vào, sẽ được điền model nào đã trả lời và câu trả lời có
+    lấy từ cache không — giao diện web hiển thị cả hai.
     """
     info = info if info is not None else {}
     info.update(model=None, cached=False)
+    provider, ollama_model = _resolve(llm)   # model người dùng chọn trên web (None = theo .env)
+    salt = _cache_salt(provider, ollama_model)
 
     if not chunks:
+        # Không tìm thấy đoạn nào liên quan: trả lời cố định, KHÔNG gọi LLM (cũng là cách từ chối câu ngoài tài liệu)
         yield NO_CONTEXT_ANSWER
         return
 
     if use_cache:
-        hit = answer_cache.get(question, chunks, salt=SYSTEM_PROMPT)
+        # Đã có câu trả lời cho đúng cùng câu hỏi + cùng các đoạn? Dùng lại, khỏi gọi LLM.
+        hit = answer_cache.get(question, chunks, salt=salt)
         if hit:
             info.update(model=hit.get("model"), cached=True)
             yield hit["answer"]
             return
 
+    if provider == "ollama":
+        # Chạy model trên máy qua Ollama thay vì Gemini
+        yield from _stream_ollama(question, chunks, info, use_cache, ollama_model)
+        return
+
+    # Từ đây là nhánh Gemini: ghép prompt rồi thử lần lượt các model
     prompt = USER_TEMPLATE.format(context=build_context(chunks), question=question)
     models = candidate_models()
     if not models:
@@ -270,7 +333,7 @@ def generate_answer_stream(question: str, chunks: list[RetrievedChunk],
                 pieces.append(text)
                 yield text
         except _Committed as committed:
-            raise committed.original  # Text already sent; cannot switch model now.
+            raise committed.original  # Chữ đã gửi đi rồi nên không thể đổi model được nữa.
         except Exception as exc:
             last_error = exc
             if _is_quota(exc) or _is_not_found(exc):
@@ -289,12 +352,12 @@ def generate_answer_stream(question: str, chunks: list[RetrievedChunk],
 
         if pieces:
             info["model"] = model
-            # A refusal is not cached: the next model, or the same one next time,
-            # may well find the answer in the same passages.
+            # Câu từ chối không được lưu cache: model kế tiếp, hoặc chính model này lần sau,
+            # rất có thể tìm ra đáp án trong cùng các đoạn đó.
             if use_cache and not is_refusal("".join(pieces)):
-                answer_cache.put(question, chunks, "".join(pieces), model, salt=SYSTEM_PROMPT)
+                answer_cache.put(question, chunks, "".join(pieces), model, salt=salt)
             return
-        # Model accepted the request but produced no text: try the next one.
+        # Model nhận yêu cầu nhưng không sinh ra chữ nào: thử model kế tiếp.
 
     if last_error is not None:
         raise explain_api_error(last_error, tried[-1], tried) from last_error
@@ -302,12 +365,13 @@ def generate_answer_stream(question: str, chunks: list[RetrievedChunk],
 
 
 def is_refusal(answer: str) -> bool:
+    """Câu trả lời này có phải là lời từ chối ("Tôi không tìm thấy thông tin...") không?"""
     text = answer.lower()
     return "không tìm thấy thông tin" in text or "không tìm thấy thông tin này" in text
 
 
 class _Committed(Exception):
-    """Wraps an error raised after text was already streamed to the client."""
+    """Bọc một lỗi xảy ra sau khi chữ đã được gửi một phần cho client."""
 
     def __init__(self, original: Exception):
         super().__init__(str(original))
@@ -315,7 +379,7 @@ class _Committed(Exception):
 
 
 def _stream_one_model(model: str, prompt: str, delays: tuple = RETRY_DELAYS):
-    """Stream from ONE model: try config variants, retry overloads with backoff."""
+    """Stream câu trả lời từ MỘT model: thử các biến thể cấu hình, gặp quá tải thì chờ rồi thử lại."""
     attempts = _attempts()
     start = _load_profile(model)
     offset = 0
@@ -337,12 +401,12 @@ def _stream_one_model(model: str, prompt: str, delays: tuple = RETRY_DELAYS):
                     _save_profile(model, index)
                     sent_any = True
                 yield text
-            return  # Finished (possibly with no text — the caller handles that).
+            return  # Xong (có thể không có chữ nào — nơi gọi sẽ xử lý trường hợp đó).
         except Exception as exc:
             if sent_any:
                 raise _Committed(exc) from exc
             if _is_invalid_argument(exc):
-                offset += 1          # Drop one optional config field and retry.
+                offset += 1          # Bỏ một trường cấu hình tuỳ chọn rồi thử lại.
                 continue
             if _is_transient(exc) and tries < len(delays):
                 time.sleep(delays[tries])
@@ -353,29 +417,29 @@ def _stream_one_model(model: str, prompt: str, delays: tuple = RETRY_DELAYS):
 
 
 def http_status_for(exc: Exception) -> int:
-    """Map an SDK failure onto the HTTP status the web API should return.
+    """Đổi một lỗi của SDK thành mã HTTP mà web API nên trả về.
 
-    Decided from the ORIGINAL exception, never from the translated message —
-    the Vietnamese text for a 503 mentions the word "quota" and would otherwise
-    be misread as a rate-limit error.
+    Quyết định dựa trên lỗi GỐC, không bao giờ dựa vào thông báo đã dịch —
+    câu tiếng Việt cho lỗi 503 có nhắc đến chữ "quota" và nếu không sẽ bị hiểu
+    nhầm là lỗi giới hạn lượt gọi.
     """
     if isinstance(exc, FriendlyError):
         return exc.status
     if _is_quota(exc):
-        return 429  # Too Many Requests
+        return 429  # Quá nhiều yêu cầu (hết quota)
     if _is_transient(exc):
-        return 503  # Service Unavailable
+        return 503  # Dịch vụ tạm thời không khả dụng
     if _is_not_found(exc):
-        return 502  # Bad Gateway: upstream is misconfigured, not overloaded
+        return 502  # Bad Gateway: phía Google cấu hình sai (ví dụ model đã bị khai tử), không phải quá tải
     return 500
 
 
 def explain_api_error(exc: Exception, model: str | None = None,
                       tried: list[str] | None = None) -> Exception:
-    """Turn an API failure into an instruction the user can act on.
+    """Biến lỗi API thành lời hướng dẫn mà người dùng làm theo được.
 
-    Public because api.py needs it too: a web server must never let a raw SDK
-    exception escape an endpoint.
+    Để public vì api.py cũng cần: máy chủ web không bao giờ được để lỗi thô của SDK
+    lọt ra khỏi một endpoint.
     """
     message = str(exc)
     model = model or config.GEMINI_MODEL
@@ -383,7 +447,7 @@ def explain_api_error(exc: Exception, model: str | None = None,
     tried_str = ", ".join(tried_list)
 
     if isinstance(exc, FriendlyError):
-        return exc  # Already written for the user.
+        return exc  # Đã viết sẵn cho người dùng đọc.
 
     if _is_not_found(exc):
         return FriendlyError(

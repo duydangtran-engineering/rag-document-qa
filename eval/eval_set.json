@@ -6,201 +6,999 @@
     "answer_keywords: cùng cấu trúc với gold, dùng để chấm câu trả lời của Gemini (eval_answers.py).",
     "expect_refusal = true: câu hỏi ngoài tài liệu, hệ thống PHẢI từ chối.",
     "type: fact | paraphrase | casual | article | list | cross_chunk | multi | abbreviation | table | oos | summary",
-    "Bộ này do Claude soạn từ nội dung chunk trong DB ngày 30/09/2026 — hãy tự đối chiếu PDF và bổ sung thêm câu hỏi thật của người dùng."
+    "Bộ này soạn ngày 06/11/2026 cho 3 tài liệu hiện tại (BHXH, Bộ luật Hình sự 2015, Sách trắng doanh nghiệp 2019); mọi cụm gold đã được kiểm bằng code là có trong chunk (python eval/check_set.py) nhưng ĐÁP ÁN vẫn phải tự đối chiếu với PDF gốc."
   ],
   "questions": [
-    {"id": "L01", "type": "fact", "source": "luat.pdf",
-     "question": "Thời hạn quy hoạch chung đô thị thuộc tỉnh là bao lâu?",
-     "gold": [["Thời hạn quy hoạch chung đô thị thuộc tỉnh, đô thị thuộc thành phố từ 20 đến 25 năm"]],
-     "answer_keywords": [["20"], ["25 năm"]]},
-    {"id": "L02", "type": "fact", "source": "luat.pdf",
-     "question": "Thời hạn quy hoạch chung xã là bao nhiêu năm?",
-     "gold": [["Thời hạn quy hoạch chung xã từ 20 đến 25 năm"]],
-     "answer_keywords": [["20"], ["25"]]},
-    {"id": "L03", "type": "fact", "source": "luat.pdf",
-     "question": "Luật sửa đổi Luật Quy hoạch đô thị và nông thôn có hiệu lực từ ngày nào?",
-     "gold": [["Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026"]],
-     "answer_keywords": [["01 tháng 01 năm 2026", "01/01/2026", "1/1/2026"]]},
-    {"id": "L04", "type": "casual", "source": "luat.pdf",
-     "question": "khi nào thì luật quy hoạch mới bắt đầu áp dụng vậy",
-     "gold": [["Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026"]],
-     "answer_keywords": [["01 tháng 01 năm 2026", "01/01/2026", "1/1/2026"]]},
-    {"id": "L05", "type": "paraphrase", "source": "luat.pdf",
-     "question": "Công ty tư vấn nước ngoài muốn lập quy hoạch ở Việt Nam thì cần điều kiện gì?",
-     "gold": [["Tổ chức tư vấn nước ngoài lập nhiệm vụ quy hoạch"]],
-     "answer_keywords": [["giấy phép hoạt động"]]},
-    {"id": "L06", "type": "article", "source": "luat.pdf",
-     "question": "Khoản 1 Điều 18 được sửa đổi như thế nào?",
-     "gold": [["Sửa đổi, bổ sung khoản 1 Điều 18"]],
-     "answer_keywords": [["tư cách pháp nhân"], ["giấy phép"]]},
-    {"id": "L07", "type": "article", "source": "luat.pdf",
-     "question": "Điều 23 quy định những gì?",
-     "gold": [["Quy hoạch chung đô thị thuộc tỉnh, đô thị thuộc thành phố bao gồm các nội dung chủ yếu"]],
-     "answer_keywords": [["quy hoạch chung đô thị thuộc tỉnh"]]},
-    {"id": "L08", "type": "article", "source": "luat.pdf",
-     "question": "Luật sửa khoản 2 Điều 34 thành nội dung gì?",
-     "gold": [["Sửa đổi, bổ sung khoản 2 Điều 34"]],
-     "answer_keywords": [["không gian ngầm"]]},
-    {"id": "L09", "type": "list", "source": "luat.pdf",
-     "question": "Có những loại quy hoạch đô thị và nông thôn nào?",
-     "gold": [["Quy hoạch đô thị đối với thành phố"], ["Quy hoạch chuyên ngành hạ tầng kỹ thuật đối với thành phố"]],
-     "answer_keywords": [["quy hoạch đô thị"], ["quy hoạch nông thôn"], ["khu chức năng"], ["không gian ngầm"], ["chuyên ngành hạ tầng kỹ thuật"]]},
-    {"id": "L10", "type": "fact", "source": "luat.pdf",
-     "question": "Theo luật, đô thị được định nghĩa là gì?",
-     "gold": [["Đô thị là phạm vi không gian tập trung dân cư"]],
-     "answer_keywords": [["tập trung dân cư"]]},
-    {"id": "L11", "type": "fact", "source": "luat.pdf",
-     "question": "Hạ tầng kỹ thuật khung gồm những gì?",
-     "gold": [["Hạ tầng kỹ thuật khung là hệ thống các công trình hạ tầng kỹ thuật chính"]],
-     "answer_keywords": [["giao thông"], ["cấp nước", "thoát nước"], ["viễn thông"]]},
-    {"id": "L12", "type": "paraphrase", "source": "luat.pdf",
-     "question": "Ai quy định việc lập, thẩm định quy hoạch chi tiết cho các dự án quốc phòng, an ninh cần giữ bí mật?",
-     "gold": [["Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an quy định"]],
-     "answer_keywords": [["Bộ trưởng Bộ Quốc phòng"], ["Bộ trưởng Bộ Công an"]]},
-    {"id": "L13", "type": "cross_chunk", "source": "luat.pdf",
-     "question": "Nghị quyết 66.1/2025/NQ-CP hết hiệu lực khi nào?",
-     "gold": [["Nghị quyết số 66.1/2025/NQ-CP"], ["hết hiệu lực từ ngày 01 tháng 01 năm 2026"]],
-     "answer_keywords": [["01 tháng 01 năm 2026", "01/01/2026", "1/1/2026"]]},
-    {"id": "L14", "type": "article", "source": "luat.pdf",
-     "question": "Điều 2 của Luật này có hiệu lực đến khi nào?",
-     "gold": [["Điều 2 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026 đến hết ngày 28 tháng 02"]],
-     "answer_keywords": [["28 tháng 02 năm 2027", "28/02/2027", "28/2/2027"]]},
-    {"id": "L15", "type": "fact", "source": "luat.pdf",
-     "question": "Phí thẩm định nhiệm vụ quy hoạch đô thị và nông thôn do cơ quan nào quy định?",
-     "gold": [["Phí thẩm định nhiệm vụ quy hoạch, quy hoạch đô thị và nông thôn Bộ Tài chính"]],
-     "answer_keywords": [["Bộ Tài chính"]]},
-    {"id": "L16", "type": "abbreviation", "source": "luat.pdf",
-     "question": "Quy hoạch thuộc thẩm quyền phê duyệt của UBND xã thì cơ quan nào thẩm định?",
-     "gold": [["thuộc Ủy ban nhân dân cấp xã thẩm định nhiệm vụ quy hoạch"]],
-     "answer_keywords": [["cơ quan chuyên môn"]]},
-
-    {"id": "B01", "type": "fact", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Đến năm 2017, bao nhiêu phần trăm người cao tuổi ở Thái Lan được hưởng hưu trí?",
-     "gold": [["81,7% người cao tuổi ở Thái Lan"]],
-     "answer_keywords": [["81,7", "81.7"]]},
-    {"id": "B02", "type": "paraphrase", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Thái Lan đã làm gì để giúp lao động phi chính thức tiết kiệm cho tuổi già?",
-     "gold": [["Quỹ Tiết kiệm quốc gia (NSF)"]],
-     "answer_keywords": [["Quỹ Tiết kiệm quốc gia", "NSF"]]},
-    {"id": "B03", "type": "fact", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Chính phủ hỗ trợ hộ nghèo, cận nghèo tham gia BHXH tự nguyện ở mức nào?",
-     "gold": [["25% mức đóng nếu thuộc hộ cận nghèo", "25% đối với hộ cận nghèo"]],
-     "answer_keywords": [["30%"], ["25%"]]},
-    {"id": "B04", "type": "fact", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Tuổi của người lao động ảnh hưởng thế nào đến xác suất tham gia BHXH tự nguyện?",
-     "gold": [["Tuổi càng cao thì xác suất tham gia BHXHTN càng giảm", "tuổi của người lao động có mối tương quan ngược chiều", "ngày càng giảm ở các nhóm lao động cao tuổi hơn"]],
-     "answer_keywords": [["giảm", "ngược chiều"]]},
-    {"id": "B05", "type": "casual", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "người càng lớn tuổi thì càng ít đóng bảo hiểm tự nguyện đúng ko",
-     "gold": [["Tuổi càng cao thì xác suất tham gia BHXHTN càng giảm", "tuổi của người lao động có mối tương quan ngược chiều", "ngày càng giảm ở các nhóm lao động cao tuổi hơn"]],
-     "answer_keywords": [["giảm", "ngược chiều"]]},
-    {"id": "B06", "type": "fact", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Lao động chỉ có thỏa thuận miệng thì khả năng tham gia BHXH tự nguyện ra sao?",
-     "gold": [["Ngay cả khi có thỏa thuận miệng, xác suất người lao động tham gia BHXHTN"]],
-     "answer_keywords": [["thấp"]]},
-    {"id": "B07", "type": "fact", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Với lao động từ 60 tuổi trở lên, trình độ học vấn có ảnh hưởng đến việc tham gia BHXH tự nguyện không?",
-     "gold": [["trình độ học vấn không ảnh hưởng tới việc tham gia BHXH tự nguyện"]],
-     "answer_keywords": [["không ảnh hưởng"]]},
-    {"id": "B08", "type": "fact", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Nghiên cứu sử dụng nguồn dữ liệu nào để phân tích tham gia BHXH bắt buộc?",
-     "gold": [["Điều tra lao động-việc làm (LFS)"]],
-     "answer_keywords": [["LFS", "Điều tra lao động"]]},
-    {"id": "B09", "type": "fact", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Nghiên cứu dùng những phương pháp hồi quy nào?",
-     "gold": [["hồi quy logistic", "probit hai bước Heckman"]],
-     "answer_keywords": [["logistic"]]},
-    {"id": "B10", "type": "fact", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Nghị quyết 28/TW đặt mục tiêu xây dựng hệ thống BHXH như thế nào?",
-     "gold": [["hệ thống bảo hiểm xã hội đa tầng"]],
-     "answer_keywords": [["đa tầng"]]},
-    {"id": "B11", "type": "abbreviation", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Tỷ lệ LĐPCT ở nông thôn chiếm bao nhiêu?",
-     "gold": [["tỷ lệ lao động phi chính thức ở nông thôn chiếm trên 65%"]],
-     "answer_keywords": [["65%"]]},
-    {"id": "B12", "type": "fact", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Giai đoạn 2016-2017, tiền lương tháng đóng BHXH bắt buộc được xác định thế nào?",
-     "gold": [["tiền lương tháng đóng bảo hiểm xã hội là mức lương và phụ cấp lương"]],
-     "answer_keywords": [["mức lương"], ["phụ cấp"]]},
-    {"id": "B13", "type": "table", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Tỷ lệ tham gia BHXH bắt buộc của lao động có hợp đồng không thời hạn năm 2016 và 2019 là bao nhiêu?",
-     "gold": [["94,7 95,4 79,1"]],
-     "answer_keywords": [["94,7", "94.7"], ["95,4", "95.4"]]},
-
-    {"id": "F01", "type": "fact", "source": "NguyenLy_Fire.pdf",
-     "question": "Vì sao bước trượt là 32 mà không phải 128?",
-     "gold": [["bước trượt bằng đúng kích thước cửa sổ (128)"]],
-     "answer_keywords": [["chồng", "chia đôi", "thô"]]},
-    {"id": "F02", "type": "fact", "source": "NguyenLy_Fire.pdf",
-     "question": "Hai cửa sổ liền kề chồng lấn nhau bao nhiêu phần trăm?",
-     "gold": [["96 / 128 = 75%"]],
-     "answer_keywords": [["75%"]]},
-    {"id": "F03", "type": "fact", "source": "NguyenLy_Fire.pdf",
-     "question": "Precision và Recall được tính như thế nào?",
-     "gold": [["Precision = TP / (TP + FP)"], ["Recall = TP / (TP + FN)"]],
-     "answer_keywords": [["TP + FP"], ["TP + FN"]]},
-    {"id": "F04", "type": "paraphrase", "source": "NguyenLy_Fire.pdf",
-     "question": "Nếu không chia 255 để đưa đặc trưng về [0,1] thì chuyện gì xảy ra?",
-     "gold": [["98% giá trị đến từ một chiều", "mọi chiều đóng góp công bằng"]],
-     "answer_keywords": [["một chiều", "lấn át", "chiếm"]]},
-    {"id": "F05", "type": "fact", "source": "NguyenLy_Fire.pdf",
-     "question": "Trên bài này Merge và NMS cho kết quả khác nhau thế nào?",
-     "gold": [["26 khung xanh gộp thành 1 khung đỏ", "bị xé thành 6 khung đỏ"]],
-     "answer_keywords": [["1 khung", "một khung"], ["6 khung"]]},
-    {"id": "F06", "type": "fact", "source": "NguyenLy_Fire.pdf",
-     "question": "Điều kiện để một pixel được coi là màu lửa là gì?",
-     "gold": [["R>G>B, R>150, G>100", "FIRE_R_MIN"]],
-     "answer_keywords": [["150"], ["100"]]},
-    {"id": "F07", "type": "fact", "source": "NguyenLy_Fire.pdf",
-     "question": "Giá trị mean_R của vùng lửa và tường bê tông là bao nhiêu?",
-     "gold": [["mean_R = 0.6045"]],
-     "answer_keywords": [["0.6045", "0,6045"], ["0.4088", "0,4088"]]},
-    {"id": "F08", "type": "fact", "source": "NguyenLy_Fire.pdf",
-     "question": "Độ tin cậy của một cửa sổ được tính bằng công thức nào?",
-     "gold": [["độ tin cậy = d(âm) − d(dương)", "confidence = d_negative - d_positive", "Độ tin cậy d(âm) − d(dương)"]],
-     "answer_keywords": [["d_negative", "d(âm)"]]},
-    {"id": "F09", "type": "fact", "source": "NguyenLy_Fire.pdf",
-     "question": "Đáp án vùng cháy thật (ground truth) được khai báo ở đâu, giá trị bao nhiêu?",
-     "gold": [["GROUND_TRUTH_BOXES = [(60, 20, 200, 300)]"]],
-     "answer_keywords": [["config.py"], ["60, 20, 200, 300"]]},
-    {"id": "F10", "type": "paraphrase", "source": "NguyenLy_Fire.pdf",
-     "question": "Tại sao đèn huỳnh quang sáng nhưng không bị nhận nhầm là lửa?",
-     "gold": [["đèn huỳnh quang tuy sáng nhưng độ bão hoà rất thấp"]],
-     "answer_keywords": [["bão hoà", "bão hòa"]]},
-    {"id": "F11", "type": "casual", "source": "NguyenLy_Fire.pdf",
-     "question": "khung đỏ bao luôn cả mặt bếp inox là bị lỗi hả",
-     "gold": [["Mặt inox phản chiếu ánh lửa"]],
-     "answer_keywords": [["phản chiếu"]]},
-    {"id": "F12", "type": "fact", "source": "NguyenLy_Fire.pdf",
-     "question": "Ảnh test có kích thước bao nhiêu pixel?",
-     "gold": [["rộng 457, cao 346"]],
-     "answer_keywords": [["457"], ["346"]]},
-
-    {"id": "M01", "type": "multi", "source": null,
-     "question": "Thời hạn quy hoạch chung xã là bao lâu, và Precision được tính như thế nào?",
-     "gold": [["Thời hạn quy hoạch chung xã từ 20 đến 25 năm"], ["Precision = TP / (TP + FP)"]],
-     "answer_keywords": [["20"], ["TP + FP"]]},
-    {"id": "M02", "type": "multi", "source": null,
-     "question": "Nghị quyết 28/TW đặt mục tiêu gì cho hệ thống BHXH, còn luật quy hoạch có hiệu lực từ ngày nào?",
-     "gold": [["hệ thống bảo hiểm xã hội đa tầng"], ["Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026"]],
-     "answer_keywords": [["đa tầng"], ["2026"]]},
-
-    {"id": "O01", "type": "oos", "source": null, "expect_refusal": true,
-     "question": "Thủ đô của nước Pháp là gì?", "gold": []},
-    {"id": "O02", "type": "oos", "source": null, "expect_refusal": true,
-     "question": "Cách nấu phở bò ngon tại nhà?", "gold": []},
-    {"id": "O03", "type": "oos", "source": null, "expect_refusal": true,
-     "question": "Luật Đất đai 2024 quy định thời hạn giao đất nông nghiệp cho hộ gia đình là bao lâu?", "gold": []},
-    {"id": "O04", "type": "oos", "source": null, "expect_refusal": true,
-     "question": "Mức phạt khi không đóng bảo hiểm xã hội cho người lao động là bao nhiêu tiền?", "gold": []},
-    {"id": "O05", "type": "oos", "source": null, "expect_refusal": true,
-     "question": "YOLOv8 phát hiện đám cháy có độ chính xác mAP bao nhiêu?", "gold": []},
-
-    {"id": "S01", "type": "summary", "source": "luat.pdf",
-     "question": "Tóm tắt những thay đổi chính của luật sửa đổi Luật Quy hoạch đô thị và nông thôn.",
-     "gold": []},
-    {"id": "S02", "type": "summary", "source": "baocao_chinhsach_bhxh.pdf",
-     "question": "Báo cáo bảo hiểm xã hội đưa ra những khuyến nghị chính sách nào?",
-     "gold": []}
+    {
+      "id": "B01",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Đến năm 2017, bao nhiêu phần trăm người cao tuổi ở Thái Lan được hưởng hưu trí?",
+      "gold": [
+        [
+          "81,7% người cao tuổi ở Thái Lan"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "81,7",
+          "81.7"
+        ]
+      ]
+    },
+    {
+      "id": "B02",
+      "type": "paraphrase",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Thái Lan đã làm gì để giúp lao động phi chính thức tiết kiệm cho tuổi già?",
+      "gold": [
+        [
+          "Quỹ Tiết kiệm quốc gia (NSF)"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "Quỹ Tiết kiệm quốc gia",
+          "NSF"
+        ]
+      ]
+    },
+    {
+      "id": "B03",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Chính phủ hỗ trợ hộ nghèo, cận nghèo tham gia BHXH tự nguyện ở mức nào?",
+      "gold": [
+        [
+          "25% mức đóng nếu thuộc hộ cận nghèo",
+          "25% đối với hộ cận nghèo"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "30%"
+        ],
+        [
+          "25%"
+        ]
+      ]
+    },
+    {
+      "id": "B04",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Tuổi của người lao động ảnh hưởng thế nào đến xác suất tham gia BHXH tự nguyện?",
+      "gold": [
+        [
+          "Tuổi càng cao thì xác suất tham gia BHXHTN càng giảm",
+          "tuổi của người lao động có mối tương quan ngược chiều",
+          "ngày càng giảm ở các nhóm lao động cao tuổi hơn"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "giảm",
+          "ngược chiều"
+        ]
+      ]
+    },
+    {
+      "id": "B05",
+      "type": "casual",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "người càng lớn tuổi thì càng ít đóng bảo hiểm tự nguyện đúng ko",
+      "gold": [
+        [
+          "Tuổi càng cao thì xác suất tham gia BHXHTN càng giảm",
+          "tuổi của người lao động có mối tương quan ngược chiều",
+          "ngày càng giảm ở các nhóm lao động cao tuổi hơn"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "giảm",
+          "ngược chiều"
+        ]
+      ]
+    },
+    {
+      "id": "B06",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Lao động chỉ có thỏa thuận miệng thì khả năng tham gia BHXH tự nguyện ra sao?",
+      "gold": [
+        [
+          "Ngay cả khi có thỏa thuận miệng, xác suất người lao động tham gia BHXHTN"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "thấp"
+        ]
+      ]
+    },
+    {
+      "id": "B07",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Với lao động từ 60 tuổi trở lên, trình độ học vấn có ảnh hưởng đến việc tham gia BHXH tự nguyện không?",
+      "gold": [
+        [
+          "trình độ học vấn không ảnh hưởng tới việc tham gia BHXH tự nguyện"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "không ảnh hưởng"
+        ]
+      ]
+    },
+    {
+      "id": "B08",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Nghiên cứu sử dụng nguồn dữ liệu nào để phân tích tham gia BHXH bắt buộc?",
+      "gold": [
+        [
+          "Điều tra lao động-việc làm (LFS)"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "LFS",
+          "Điều tra lao động"
+        ]
+      ]
+    },
+    {
+      "id": "B09",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Nghiên cứu dùng những phương pháp hồi quy nào?",
+      "gold": [
+        [
+          "hồi quy logistic",
+          "probit hai bước Heckman"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "logistic"
+        ]
+      ]
+    },
+    {
+      "id": "B10",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Nghị quyết 28/TW đặt mục tiêu xây dựng hệ thống BHXH như thế nào?",
+      "gold": [
+        [
+          "hệ thống bảo hiểm xã hội đa tầng"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "đa tầng"
+        ]
+      ]
+    },
+    {
+      "id": "B11",
+      "type": "abbreviation",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Tỷ lệ LĐPCT ở nông thôn chiếm bao nhiêu?",
+      "gold": [
+        [
+          "tỷ lệ lao động phi chính thức ở nông thôn chiếm trên 65%"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "65%"
+        ]
+      ]
+    },
+    {
+      "id": "B12",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Giai đoạn 2016-2017, tiền lương tháng đóng BHXH bắt buộc được xác định thế nào?",
+      "gold": [
+        [
+          "tiền lương tháng đóng bảo hiểm xã hội là mức lương và phụ cấp lương"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "mức lương"
+        ],
+        [
+          "phụ cấp"
+        ]
+      ]
+    },
+    {
+      "id": "B13",
+      "type": "table",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Tỷ lệ tham gia BHXH bắt buộc của lao động có hợp đồng không thời hạn năm 2016 và 2019 là bao nhiêu?",
+      "gold": [
+        [
+          "94,7 95,4 79,1"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "94,7",
+          "94.7"
+        ],
+        [
+          "95,4",
+          "95.4"
+        ]
+      ]
+    },
+    {
+      "id": "S02",
+      "type": "summary",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Báo cáo bảo hiểm xã hội đưa ra những khuyến nghị chính sách nào?",
+      "gold": []
+    },
+    {
+      "id": "H01",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Người từ đủ bao nhiêu tuổi thì phải chịu trách nhiệm hình sự về mọi tội phạm?",
+      "gold": [
+        [
+          "Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "16"
+        ]
+      ]
+    },
+    {
+      "id": "H02",
+      "type": "list",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về những tội nào?",
+      "gold": [
+        [
+          "nhưng chưa đủ 16 tuổi chỉ phải chịu trách nhiệm hình sự"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "giết người"
+        ],
+        [
+          "cướp tài sản"
+        ]
+      ]
+    },
+    {
+      "id": "H03",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Thế nào là tội phạm ít nghiêm trọng?",
+      "gold": [
+        [
+          "Tội phạm ít nghiêm trọng là tội phạm có tính chất và mức độ nguy hiểm cho xã hội không lớn"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "03 năm",
+          "3 năm"
+        ]
+      ]
+    },
+    {
+      "id": "H04",
+      "type": "list",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Bộ luật hình sự có những loại hình phạt chính nào?",
+      "gold": [
+        [
+          "đ) Tù có thời hạn; e) Tù chung thân; g) Tử hình"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "cảnh cáo"
+        ],
+        [
+          "phạt tiền"
+        ],
+        [
+          "tử hình"
+        ]
+      ]
+    },
+    {
+      "id": "H05",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Mức tối thiểu và tối đa của hình phạt tù có thời hạn là bao nhiêu?",
+      "gold": [
+        [
+          "mức tối thiểu là 03 tháng và mức tối đa là 20 năm"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "03 tháng",
+          "3 tháng"
+        ],
+        [
+          "20 năm"
+        ]
+      ]
+    },
+    {
+      "id": "H06",
+      "type": "paraphrase",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Phụ nữ đang nuôi con nhỏ có bị áp dụng án tử hình không?",
+      "gold": [
+        [
+          "phụ nữ có thai, phụ nữ đang nuôi con dưới 36 tháng tuổi"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "không"
+        ],
+        [
+          "36 tháng"
+        ]
+      ]
+    },
+    {
+      "id": "H07",
+      "type": "casual",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "tự thú thì có được giảm nhẹ tội ko",
+      "gold": [
+        [
+          "r) Người phạm tội tự thú"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "tự thú"
+        ],
+        [
+          "giảm nhẹ"
+        ]
+      ]
+    },
+    {
+      "id": "H08",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Thời hiệu truy cứu trách nhiệm hình sự đối với tội phạm nghiêm trọng là bao lâu?",
+      "gold": [
+        [
+          "10 năm đối với tội phạm nghiêm trọng"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "10 năm"
+        ]
+      ]
+    },
+    {
+      "id": "H09",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Trộm cắp tài sản trị giá bao nhiêu thì bị truy cứu trách nhiệm hình sự?",
+      "gold": [
+        [
+          "trộm cắp tài sản của người khác trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "2.000.000"
+        ],
+        [
+          "50.000.000"
+        ]
+      ]
+    },
+    {
+      "id": "H10",
+      "type": "article",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Tội giết người (Điều 123) khoản 1 bị phạt như thế nào?",
+      "gold": [
+        [
+          "Người nào giết người thuộc một trong các trường hợp sau đây"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "12 năm"
+        ],
+        [
+          "tử hình"
+        ]
+      ]
+    },
+    {
+      "id": "H11",
+      "type": "cross_chunk",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Trốn đóng bảo hiểm xã hội cho người lao động có bị xử lý hình sự không?",
+      "gold": [
+        [
+          "Tội trốn đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "trốn đóng"
+        ],
+        [
+          "phạt"
+        ]
+      ]
+    },
+    {
+      "id": "H12",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Lái xe không có giấy phép lái xe gây tai nạn thì bị phạt tù bao nhiêu năm?",
+      "gold": [
+        [
+          "a) Không có giấy phép lái xe theo quy định"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "03 năm",
+          "3 năm"
+        ],
+        [
+          "10 năm"
+        ]
+      ]
+    },
+    {
+      "id": "H13",
+      "type": "abbreviation",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Người bao nhiêu tuổi phải chịu TNHS về mọi tội phạm theo BLHS?",
+      "gold": [
+        [
+          "Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "16"
+        ]
+      ]
+    },
+    {
+      "id": "H14",
+      "type": "paraphrase",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Phòng vệ chính đáng có bị coi là tội phạm không?",
+      "gold": [
+        [
+          "Phòng vệ chính đáng không phải là tội phạm"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "không phải là tội phạm",
+          "không phải tội phạm"
+        ]
+      ]
+    },
+    {
+      "id": "H15",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Cố ý gây thương tích với tỷ lệ tổn thương cơ thể từ 11% đến 30% thì bị phạt thế nào?",
+      "gold": [
+        [
+          "tổn thương cơ thể từ 11% đến 30% hoặc dưới 11%"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "06 tháng",
+          "6 tháng"
+        ],
+        [
+          "03 năm",
+          "3 năm"
+        ]
+      ]
+    },
+    {
+      "id": "H16",
+      "type": "multi",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Tội cướp tài sản ở khoản 1 bị phạt tù bao nhiêu năm, và hình phạt tù có thời hạn tối đa là bao nhiêu năm?",
+      "gold": [
+        [
+          "nhằm chiếm đoạt tài sản, thì bị phạt tù từ 03 năm đến 10 năm"
+        ],
+        [
+          "mức tối đa là 20 năm"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "03 năm",
+          "3 năm"
+        ],
+        [
+          "20 năm"
+        ]
+      ]
+    },
+    {
+      "id": "D01",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Đến ngày 31/12/2018 cả nước có bao nhiêu doanh nghiệp đang hoạt động?",
+      "gold": [
+        [
+          "cả nước có 714.755 doanh nghiệp đang hoạt động"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "714.755"
+        ]
+      ]
+    },
+    {
+      "id": "D02",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Khu vực kinh tế nào có nhiều doanh nghiệp đang hoạt động nhất tại thời điểm 31/12/2018?",
+      "gold": [
+        [
+          "Dịch vụ là khu vực có số doanh nghiệp đang hoạt động thời điểm 31/12/2018 nhiều nhất"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "dịch vụ"
+        ],
+        [
+          "475.842"
+        ]
+      ]
+    },
+    {
+      "id": "D03",
+      "type": "casual",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "tp hcm chiếm bao nhiêu % số doanh nghiệp cả nước vậy",
+      "gold": [
+        [
+          "Thành phố Hồ Chí Minh 228.267 doanh nghiệp, chiếm 31,9%"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "31,9"
+        ]
+      ]
+    },
+    {
+      "id": "D04",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Năm 2018 bình quân cả nước có bao nhiêu doanh nghiệp đang hoạt động trên 1000 dân?",
+      "gold": [
+        [
+          "Năm 2018 bình quân cả nước có 7,6 doanh nghiệp đang hoạt động trên 1000 dân"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "7,6"
+        ]
+      ]
+    },
+    {
+      "id": "D05",
+      "type": "list",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Những địa phương nào có mật độ doanh nghiệp trên 1000 dân thấp nhất cả nước?",
+      "gold": [
+        [
+          "Hà Giang 1,3 doanh nghiệp; Sơn La 1,4 doanh nghiệp"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "Hà Giang"
+        ],
+        [
+          "Sơn La"
+        ]
+      ]
+    },
+    {
+      "id": "D06",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tổng sản phẩm trong nước năm 2018 tăng bao nhiêu phần trăm?",
+      "gold": [
+        [
+          "Tổng sản phẩm trong nước năm 2018 ước tính tăng 7,08%"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "7,08"
+        ]
+      ]
+    },
+    {
+      "id": "D07",
+      "type": "paraphrase",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Khu vực doanh nghiệp nhà nước có bao nhiêu doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh năm 2017?",
+      "gold": [
+        [
+          "Khu vực doanh nghiệp nhà nước có 2.486 doanh nghiệp"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "2.486"
+        ],
+        [
+          "0,4"
+        ]
+      ]
+    },
+    {
+      "id": "D08",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Ngành công nghiệp chế biến, chế tạo tăng bao nhiêu phần trăm trong năm 2018?",
+      "gold": [
+        [
+          "với mức tăng cao 12,98%"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "12,98"
+        ]
+      ]
+    },
+    {
+      "id": "D09",
+      "type": "multi",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Doanh nghiệp FDI chiếm bao nhiêu phần trăm số doanh nghiệp có kết quả SXKD, và khu vực nông, lâm nghiệp và thủy sản có bao nhiêu doanh nghiệp đang hoạt động năm 2018?",
+      "gold": [
+        [
+          "khu vực FDI có 16.178 doanh nghiệp, chiếm 2,9%"
+        ],
+        [
+          "với 10.766 doanh nghiệp, tăng 8,2%"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "2,9"
+        ],
+        [
+          "10.766"
+        ]
+      ]
+    },
+    {
+      "id": "D10",
+      "type": "abbreviation",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Cả nước có bao nhiêu doanh nghiệp đang hoạt động có kết quả SXKD tại thời điểm 31/12/2017?",
+      "gold": [
+        [
+          "cả nước là 560.417 doanh nghiệp, tăng 11%"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "560.417"
+        ]
+      ]
+    },
+    {
+      "id": "D11",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Địa phương nào có thu nhập bình quân một lao động một tháng cao nhất năm 2017 và là bao nhiêu?",
+      "gold": [
+        [
+          "Bà Rịa - VT | 10.401",
+          "Bà Rịa - VT 10.401"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "Bà Rịa"
+        ],
+        [
+          "10.401"
+        ]
+      ]
+    },
+    {
+      "id": "D12",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Địa phương nào có tỷ lệ doanh nghiệp kinh doanh có lãi cao nhất năm 2017?",
+      "gold": [
+        [
+          "Bạc Liêu | 92,6",
+          "Bạc Liêu 92,6"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "Bạc Liêu"
+        ],
+        [
+          "92,6"
+        ]
+      ]
+    },
+    {
+      "id": "D13",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Địa phương nào có doanh thu thuần của doanh nghiệp năm 2017 thấp nhất?",
+      "gold": [
+        [
+          "4.685 | Bắc Kạn | 5",
+          "4.685 Bắc Kạn 5",
+          "TP. Hồ Chí Minh 4.685 | Bắc Kạn 5"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "Bắc Kạn"
+        ]
+      ]
+    },
+    {
+      "id": "D14",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tại thời điểm 31/12/2017, tổng số lao động đang làm việc trong các doanh nghiệp có kết quả SXKD là bao nhiêu?",
+      "gold": [
+        [
+          "là 14,51 triệu người, tăng 3,6%"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "14,51"
+        ]
+      ]
+    },
+    {
+      "id": "D15",
+      "type": "casual",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "doanh nghiệp FDI thu hút khoảng bao nhiêu triệu lao động",
+      "gold": [
+        [
+          "khu vực doanh nghiệp FDI thu hút 4,5 triệu lao động"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "4,5"
+        ]
+      ]
+    },
+    {
+      "id": "D16",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tổng nguồn vốn sử dụng cho sản xuất kinh doanh của doanh nghiệp tại thời điểm 31/12/2017 là bao nhiêu?",
+      "gold": [
+        [
+          "đạt 33 triệu tỷ đồng, tăng 17,5%"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "33 triệu tỷ"
+        ]
+      ]
+    },
+    {
+      "id": "D17",
+      "type": "paraphrase",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Khu vực kinh tế nào thu hút nhiều lao động nhất trong các doanh nghiệp?",
+      "gold": [
+        [
+          "thu hút nhiều lao động nhất với 9,3 triệu lao động"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "công nghiệp và xây dựng"
+        ],
+        [
+          "9,3"
+        ]
+      ]
+    },
+    {
+      "id": "D18",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tổng doanh thu thuần doanh nghiệp tạo ra năm 2017 là bao nhiêu?",
+      "gold": [
+        [
+          "Tổng doanh thu thuần doanh nghiệp tạo ra năm 2017 đạt 20,7 triệu tỷ đồng"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "20,7"
+        ]
+      ]
+    },
+    {
+      "id": "D19",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Thu nhập bình quân một lao động một tháng năm 2017 của toàn bộ khu vực doanh nghiệp là bao nhiêu?",
+      "gold": [
+        [
+          "đạt 8,27 triệu đồng"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "8,27"
+        ]
+      ]
+    },
+    {
+      "id": "D20",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tốc độ tăng doanh thu thuần của doanh nghiệp năm 2017 so với 2016 cao nhất ở địa phương nào?",
+      "gold": [
+        [
+          "Hưng Yên | 99,0",
+          "Hưng Yên 99,0"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "Hưng Yên"
+        ],
+        [
+          "99"
+        ]
+      ]
+    },
+    {
+      "id": "S03",
+      "type": "summary",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Sách trắng doanh nghiệp đề xuất những giải pháp nào để phát triển doanh nghiệp?",
+      "gold": []
+    },
+    {
+      "id": "M01",
+      "type": "multi",
+      "source": null,
+      "question": "Tuổi chịu trách nhiệm hình sự thông thường là bao nhiêu, và cả nước có bao nhiêu doanh nghiệp đang hoạt động năm 2018?",
+      "gold": [
+        [
+          "Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm"
+        ],
+        [
+          "cả nước có 714.755 doanh nghiệp đang hoạt động",
+          "| CẢ NƯỚC | 654633 | 714755 |"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "16"
+        ],
+        [
+          "714.755"
+        ]
+      ]
+    },
+    {
+      "id": "M02",
+      "type": "multi",
+      "source": null,
+      "question": "Nghị quyết 28/TW đặt mục tiêu gì cho hệ thống BHXH, còn thời hiệu truy cứu trách nhiệm hình sự với tội phạm nghiêm trọng là bao lâu?",
+      "gold": [
+        [
+          "hệ thống bảo hiểm xã hội đa tầng"
+        ],
+        [
+          "10 năm đối với tội phạm nghiêm trọng"
+        ]
+      ],
+      "answer_keywords": [
+        [
+          "đa tầng"
+        ],
+        [
+          "10 năm"
+        ]
+      ]
+    },
+    {
+      "id": "O01",
+      "type": "oos",
+      "source": null,
+      "expect_refusal": true,
+      "question": "Thủ đô của nước Pháp là gì?",
+      "gold": []
+    },
+    {
+      "id": "O02",
+      "type": "oos",
+      "source": null,
+      "expect_refusal": true,
+      "question": "Cách nấu phở bò ngon tại nhà?",
+      "gold": []
+    },
+    {
+      "id": "O03",
+      "type": "oos",
+      "source": null,
+      "expect_refusal": true,
+      "question": "Luật Đất đai 2024 quy định thời hạn giao đất nông nghiệp cho hộ gia đình là bao lâu?",
+      "gold": []
+    },
+    {
+      "id": "O04",
+      "type": "oos",
+      "source": null,
+      "expect_refusal": true,
+      "question": "Thủ tục đăng ký kết hôn cần những giấy tờ gì?",
+      "gold": []
+    },
+    {
+      "id": "O05",
+      "type": "oos",
+      "source": null,
+      "expect_refusal": true,
+      "question": "YOLOv8 phát hiện đám cháy có độ chính xác mAP bao nhiêu?",
+      "gold": []
+    },
+    {
+      "id": "O06",
+      "type": "oos",
+      "source": null,
+      "expect_refusal": true,
+      "question": "Cách cài đặt Python trên Windows như thế nào?",
+      "gold": []
+    }
   ]
 }

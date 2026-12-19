@@ -1,0 +1,1596 @@
+{
+  "config": {
+    "TOP_K": 5,
+    "MAX_DISTANCE": 1.0,
+    "NEIGHBOR_WINDOW": 0,
+    "CHUNK_SIZE": 800,
+    "RERANK": null,
+    "chunks": 3161,
+    "HYBRID": false,
+    "RRF_K": 60,
+    "TAG": "b0_coban",
+    "EMBEDDING_MODEL": "BAAI/bge-m3",
+    "CHUNK_MODE": "smart",
+    "CHUNK_OVERLAP": 150,
+    "CLEAN_LOADER": true,
+    "QUERY_EXPANSION": false,
+    "SPLIT_QUESTIONS": false
+  },
+  "summary": {
+    "n": 51,
+    "hit1": 30,
+    "hit3": 38,
+    "hit5": 40,
+    "mrr": 0.677,
+    "ctx_hit": 40,
+    "n_chunks": 3161,
+    "avg_ms": 24,
+    "vram_mb": 2176,
+    "vector_only": {
+      "hit1": 30,
+      "hit5": 40
+    }
+  },
+  "rows": [
+    {
+      "id": "B01",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Đến năm 2017, bao nhiêu phần trăm người cao tuổi ở Thái Lan được hưởng hưu trí?",
+      "top1_sim": 0.754,
+      "top1_rerank": null,
+      "retrieval_ms": 29,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 34",
+        "baocao_chinhsach_bhxh.pdf – trang 34",
+        "baocao_chinhsach_bhxh.pdf – trang 33",
+        "baocao_chinhsach_bhxh.pdf – trang 33",
+        "baocao_chinhsach_bhxh.pdf – trang 11"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 12,
+        "keyword": 3,
+        "vector": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B02",
+      "type": "paraphrase",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Thái Lan đã làm gì để giúp lao động phi chính thức tiết kiệm cho tuổi già?",
+      "top1_sim": 0.761,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 34",
+        "baocao_chinhsach_bhxh.pdf – trang 33",
+        "baocao_chinhsach_bhxh.pdf – trang 11",
+        "baocao_chinhsach_bhxh.pdf – trang 34",
+        "baocao_chinhsach_bhxh.pdf – trang 33"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 8,
+        "keyword": 6,
+        "vector": 6
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B03",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Chính phủ hỗ trợ hộ nghèo, cận nghèo tham gia BHXH tự nguyện ở mức nào?",
+      "top1_sim": 0.711,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 54",
+        "baocao_chinhsach_bhxh.pdf – trang 32",
+        "baocao_chinhsach_bhxh.pdf – trang 59",
+        "baocao_chinhsach_bhxh.pdf – trang 53",
+        "baocao_chinhsach_bhxh.pdf – trang 26"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 8,
+        "keyword": 7,
+        "vector": 5
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B04",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Tuổi của người lao động ảnh hưởng thế nào đến xác suất tham gia BHXH tự nguyện?",
+      "top1_sim": 0.787,
+      "top1_rerank": null,
+      "retrieval_ms": 25,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 60",
+        "baocao_chinhsach_bhxh.pdf – trang 81",
+        "baocao_chinhsach_bhxh.pdf – trang 46",
+        "baocao_chinhsach_bhxh.pdf – trang 47",
+        "baocao_chinhsach_bhxh.pdf – trang 13"
+      ],
+      "vec_rank": 3,
+      "pool_vec": 3,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 5,
+        "vector": 8,
+        "keyword": 7
+      },
+      "rank": 3,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B05",
+      "type": "casual",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "người càng lớn tuổi thì càng ít đóng bảo hiểm tự nguyện đúng ko",
+      "top1_sim": 0.693,
+      "top1_rerank": null,
+      "retrieval_ms": 21,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 46",
+        "baocao_chinhsach_bhxh.pdf – trang 51",
+        "baocao_chinhsach_bhxh.pdf – trang 60",
+        "baocao_chinhsach_bhxh.pdf – trang 47",
+        "baocao_chinhsach_bhxh.pdf – trang 59"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 3,
+      "pool_via": {
+        "both": 8,
+        "vector": 7,
+        "keyword": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B06",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Lao động chỉ có thỏa thuận miệng thì khả năng tham gia BHXH tự nguyện ra sao?",
+      "top1_sim": 0.759,
+      "top1_rerank": null,
+      "retrieval_ms": 22,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 63",
+        "baocao_chinhsach_bhxh.pdf – trang 69",
+        "baocao_chinhsach_bhxh.pdf – trang 52",
+        "baocao_chinhsach_bhxh.pdf – trang 12",
+        "baocao_chinhsach_bhxh.pdf – trang 54"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 10,
+        "keyword": 5,
+        "vector": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B07",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Với lao động từ 60 tuổi trở lên, trình độ học vấn có ảnh hưởng đến việc tham gia BHXH tự nguyện không?",
+      "top1_sim": 0.809,
+      "top1_rerank": null,
+      "retrieval_ms": 22,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 48",
+        "baocao_chinhsach_bhxh.pdf – trang 48",
+        "baocao_chinhsach_bhxh.pdf – trang 13",
+        "baocao_chinhsach_bhxh.pdf – trang 39",
+        "baocao_chinhsach_bhxh.pdf – trang 49"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 14,
+        "vector": 3,
+        "keyword": 3
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B08",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Nghiên cứu sử dụng nguồn dữ liệu nào để phân tích tham gia BHXH bắt buộc?",
+      "top1_sim": 0.689,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 37",
+        "baocao_chinhsach_bhxh.pdf – trang 19",
+        "baocao_chinhsach_bhxh.pdf – trang 18",
+        "baocao_chinhsach_bhxh.pdf – trang 74",
+        "baocao_chinhsach_bhxh.pdf – trang 20"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 14,
+        "vector": 3,
+        "keyword": 3
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B09",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Nghiên cứu dùng những phương pháp hồi quy nào?",
+      "top1_sim": 0.639,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 83",
+        "baocao_chinhsach_bhxh.pdf – trang 83",
+        "baocao_chinhsach_bhxh.pdf – trang 83",
+        "baocao_chinhsach_bhxh.pdf – trang 84",
+        "baocao_chinhsach_bhxh.pdf – trang 83"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 9,
+        "vector": 7,
+        "keyword": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B10",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Nghị quyết 28/TW đặt mục tiêu xây dựng hệ thống BHXH như thế nào?",
+      "top1_sim": 0.728,
+      "top1_rerank": null,
+      "retrieval_ms": 22,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 17",
+        "baocao_chinhsach_bhxh.pdf – trang 31",
+        "baocao_chinhsach_bhxh.pdf – trang 33",
+        "baocao_chinhsach_bhxh.pdf – trang 32",
+        "baocao_chinhsach_bhxh.pdf – trang 30"
+      ],
+      "vec_rank": 4,
+      "pool_vec": 4,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 10,
+        "keyword": 5,
+        "vector": 5
+      },
+      "rank": 4,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B11",
+      "type": "abbreviation",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Tỷ lệ LĐPCT ở nông thôn chiếm bao nhiêu?",
+      "top1_sim": 0.602,
+      "top1_rerank": null,
+      "retrieval_ms": 22,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 56",
+        "baocao_chinhsach_bhxh.pdf – trang 56",
+        "baocao_chinhsach_bhxh.pdf – trang 18",
+        "baocao_chinhsach_bhxh.pdf – trang 54",
+        "baocao_chinhsach_bhxh.pdf – trang 54"
+      ],
+      "vec_rank": 11,
+      "pool_vec": 11,
+      "pool_hyb": 4,
+      "pool_via": {
+        "both": 10,
+        "vector": 5,
+        "keyword": 5
+      },
+      "rank": 11,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B12",
+      "type": "fact",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Giai đoạn 2016-2017, tiền lương tháng đóng BHXH bắt buộc được xác định thế nào?",
+      "top1_sim": 0.72,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 25",
+        "baocao_chinhsach_bhxh.pdf – trang 44",
+        "baocao_chinhsach_bhxh.pdf – trang 44",
+        "baocao_chinhsach_bhxh.pdf – trang 41",
+        "baocao_chinhsach_bhxh.pdf – trang 25"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 11,
+        "keyword": 4,
+        "vector": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "B13",
+      "type": "table",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Tỷ lệ tham gia BHXH bắt buộc của lao động có hợp đồng không thời hạn năm 2016 và 2019 là bao nhiêu?",
+      "top1_sim": 0.762,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 41",
+        "baocao_chinhsach_bhxh.pdf – trang 41",
+        "baocao_chinhsach_bhxh.pdf – trang 52",
+        "baocao_chinhsach_bhxh.pdf – trang 38",
+        "baocao_chinhsach_bhxh.pdf – trang 41"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 4,
+      "pool_via": {
+        "both": 13,
+        "vector": 4,
+        "keyword": 3
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "S02",
+      "type": "summary",
+      "source": "baocao_chinhsach_bhxh.pdf",
+      "question": "Báo cáo bảo hiểm xã hội đưa ra những khuyến nghị chính sách nào?",
+      "top1_sim": 0.649,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 71",
+        "baocao_chinhsach_bhxh.pdf – trang 1",
+        "baocao_chinhsach_bhxh.pdf – trang 71",
+        "baocao_chinhsach_bhxh.pdf – trang 68",
+        "baocao_chinhsach_bhxh.pdf – trang 73"
+      ]
+    },
+    {
+      "id": "H01",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Người từ đủ bao nhiêu tuổi thì phải chịu trách nhiệm hình sự về mọi tội phạm?",
+      "top1_sim": 0.774,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 3",
+        "Criminal_Law_2015.pdf – trang 15",
+        "Criminal_Law_2015.pdf – trang 3",
+        "Criminal_Law_2015.pdf – trang 15",
+        "Criminal_Law_2015.pdf – trang 16"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 3,
+        "vector": 8,
+        "keyword": 9
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H02",
+      "type": "list",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về những tội nào?",
+      "top1_sim": 0.77,
+      "top1_rerank": null,
+      "retrieval_ms": 28,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 3",
+        "Criminal_Law_2015.pdf – trang 3",
+        "Criminal_Law_2015.pdf – trang 15",
+        "Criminal_Law_2015.pdf – trang 15",
+        "Criminal_Law_2015.pdf – trang 15"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 10,
+        "vector": 7,
+        "keyword": 3
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H03",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Thế nào là tội phạm ít nghiêm trọng?",
+      "top1_sim": 0.614,
+      "top1_rerank": null,
+      "retrieval_ms": 21,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 2",
+        "Criminal_Law_2015.pdf – trang 2",
+        "Criminal_Law_2015.pdf – trang 15",
+        "Criminal_Law_2015.pdf – trang 8",
+        "Criminal_Law_2015.pdf – trang 2"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 4,
+        "keyword": 8,
+        "vector": 8
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H04",
+      "type": "list",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Bộ luật hình sự có những loại hình phạt chính nào?",
+      "top1_sim": 0.683,
+      "top1_rerank": null,
+      "retrieval_ms": 22,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 6",
+        "Criminal_Law_2015.pdf – trang 5",
+        "Criminal_Law_2015.pdf – trang 2",
+        "Criminal_Law_2015.pdf – trang 10",
+        "Criminal_Law_2015.pdf – trang 2"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 7,
+      "pool_via": {
+        "both": 6,
+        "vector": 8,
+        "keyword": 6
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H05",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Mức tối thiểu và tối đa của hình phạt tù có thời hạn là bao nhiêu?",
+      "top1_sim": 0.718,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 17",
+        "Criminal_Law_2015.pdf – trang 6",
+        "Criminal_Law_2015.pdf – trang 17",
+        "Criminal_Law_2015.pdf – trang 10",
+        "Criminal_Law_2015.pdf – trang 2"
+      ],
+      "vec_rank": 2,
+      "pool_vec": 2,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 5,
+        "keyword": 7,
+        "vector": 8
+      },
+      "rank": 2,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H06",
+      "type": "paraphrase",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Phụ nữ đang nuôi con nhỏ có bị áp dụng án tử hình không?",
+      "top1_sim": 0.701,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 7",
+        "Criminal_Law_2015.pdf – trang 20",
+        "Criminal_Law_2015.pdf – trang 15",
+        "Criminal_Law_2015.pdf – trang 6",
+        "Criminal_Law_2015.pdf – trang 86"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 6,
+        "vector": 6,
+        "keyword": 8
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H07",
+      "type": "casual",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "tự thú thì có được giảm nhẹ tội ko",
+      "top1_sim": 0.611,
+      "top1_rerank": null,
+      "retrieval_ms": 25,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 5",
+        "Criminal_Law_2015.pdf – trang 18",
+        "Criminal_Law_2015.pdf – trang 8",
+        "Criminal_Law_2015.pdf – trang 1",
+        "Criminal_Law_2015.pdf – trang 11"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": null,
+      "pool_via": {
+        "both": 8,
+        "vector": 6,
+        "keyword": 6
+      },
+      "rank": null,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H08",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Thời hiệu truy cứu trách nhiệm hình sự đối với tội phạm nghiêm trọng là bao lâu?",
+      "top1_sim": 0.778,
+      "top1_rerank": null,
+      "retrieval_ms": 25,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 5",
+        "Criminal_Law_2015.pdf – trang 5",
+        "Criminal_Law_2015.pdf – trang 105",
+        "Criminal_Law_2015.pdf – trang 105",
+        "Criminal_Law_2015.pdf – trang 105"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 8,
+        "vector": 7,
+        "keyword": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H09",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Trộm cắp tài sản trị giá bao nhiêu thì bị truy cứu trách nhiệm hình sự?",
+      "top1_sim": 0.692,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 32",
+        "Criminal_Law_2015.pdf – trang 33",
+        "Criminal_Law_2015.pdf – trang 32",
+        "Criminal_Law_2015.pdf – trang 32",
+        "Criminal_Law_2015.pdf – trang 32"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 5,
+        "keyword": 8,
+        "vector": 7
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H10",
+      "type": "article",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Tội giết người (Điều 123) khoản 1 bị phạt như thế nào?",
+      "top1_sim": 0.634,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 20",
+        "Criminal_Law_2015.pdf – trang 20",
+        "Criminal_Law_2015.pdf – trang 20",
+        "Criminal_Law_2015.pdf – trang 69",
+        "Criminal_Law_2015.pdf – trang 79"
+      ],
+      "vec_rank": 3,
+      "pool_vec": 3,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 3,
+        "vector": 9,
+        "keyword": 8
+      },
+      "rank": 3,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H11",
+      "type": "cross_chunk",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Trốn đóng bảo hiểm xã hội cho người lao động có bị xử lý hình sự không?",
+      "top1_sim": 0.729,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 47",
+        "Criminal_Law_2015.pdf – trang 47",
+        "Criminal_Law_2015.pdf – trang 47",
+        "Criminal_Law_2015.pdf – trang 47",
+        "Criminal_Law_2015.pdf – trang 46"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 9,
+        "vector": 7,
+        "keyword": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H12",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Lái xe không có giấy phép lái xe gây tai nạn thì bị phạt tù bao nhiêu năm?",
+      "top1_sim": 0.719,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 67",
+        "Criminal_Law_2015.pdf – trang 69",
+        "Criminal_Law_2015.pdf – trang 71",
+        "Criminal_Law_2015.pdf – trang 74",
+        "Criminal_Law_2015.pdf – trang 76"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 10,
+        "vector": 5,
+        "keyword": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H13",
+      "type": "abbreviation",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Người bao nhiêu tuổi phải chịu TNHS về mọi tội phạm theo BLHS?",
+      "top1_sim": 0.645,
+      "top1_rerank": null,
+      "retrieval_ms": 26,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 3",
+        "Criminal_Law_2015.pdf – trang 67",
+        "Criminal_Law_2015.pdf – trang 66",
+        "Criminal_Law_2015.pdf – trang 15",
+        "Criminal_Law_2015.pdf – trang 23"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 3,
+        "vector": 9,
+        "keyword": 8
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H14",
+      "type": "paraphrase",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Phòng vệ chính đáng có bị coi là tội phạm không?",
+      "top1_sim": 0.696,
+      "top1_rerank": null,
+      "retrieval_ms": 21,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 4",
+        "Criminal_Law_2015.pdf – trang 4",
+        "Criminal_Law_2015.pdf – trang 114",
+        "Criminal_Law_2015.pdf – trang 4",
+        "Criminal_Law_2015.pdf – trang 114"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 9,
+        "keyword": 6,
+        "vector": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H15",
+      "type": "fact",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Cố ý gây thương tích với tỷ lệ tổn thương cơ thể từ 11% đến 30% thì bị phạt thế nào?",
+      "top1_sim": 0.769,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 21",
+        "Criminal_Law_2015.pdf – trang 22",
+        "Criminal_Law_2015.pdf – trang 22",
+        "Criminal_Law_2015.pdf – trang 22",
+        "Criminal_Law_2015.pdf – trang 91"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 6,
+        "keyword": 7,
+        "vector": 7
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "H16",
+      "type": "multi",
+      "source": "Criminal_Law_2015.pdf",
+      "question": "Tội cướp tài sản ở khoản 1 bị phạt tù bao nhiêu năm, và hình phạt tù có thời hạn tối đa là bao nhiêu năm?",
+      "top1_sim": 0.77,
+      "top1_rerank": null,
+      "retrieval_ms": 22,
+      "n_context": 5,
+      "top_citations": [
+        "Criminal_Law_2015.pdf – trang 31",
+        "Criminal_Law_2015.pdf – trang 30",
+        "Criminal_Law_2015.pdf – trang 32",
+        "Criminal_Law_2015.pdf – trang 31",
+        "Criminal_Law_2015.pdf – trang 32"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 3,
+      "pool_via": {
+        "vector": 10,
+        "keyword": 10
+      },
+      "rank": null,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D01",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Đến ngày 31/12/2018 cả nước có bao nhiêu doanh nghiệp đang hoạt động?",
+      "top1_sim": 0.78,
+      "top1_rerank": null,
+      "retrieval_ms": 27,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 26",
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 74",
+        "DoanhNghiepVN_2019.pdf – trang 60",
+        "DoanhNghiepVN_2019.pdf – trang 26"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 11,
+        "keyword": 4,
+        "vector": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D02",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Khu vực kinh tế nào có nhiều doanh nghiệp đang hoạt động nhất tại thời điểm 31/12/2018?",
+      "top1_sim": 0.716,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 26",
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 26",
+        "DoanhNghiepVN_2019.pdf – trang 74",
+        "DoanhNghiepVN_2019.pdf – trang 60"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 10,
+        "keyword": 5,
+        "vector": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D03",
+      "type": "casual",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "tp hcm chiếm bao nhiêu % số doanh nghiệp cả nước vậy",
+      "top1_sim": 0.681,
+      "top1_rerank": null,
+      "retrieval_ms": 21,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 79",
+        "DoanhNghiepVN_2019.pdf – trang 77",
+        "DoanhNghiepVN_2019.pdf – trang 62",
+        "DoanhNghiepVN_2019.pdf – trang 190",
+        "DoanhNghiepVN_2019.pdf – trang 322"
+      ],
+      "vec_rank": 12,
+      "pool_vec": 12,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 1,
+        "vector": 10,
+        "keyword": 9
+      },
+      "rank": 12,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D04",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Năm 2018 bình quân cả nước có bao nhiêu doanh nghiệp đang hoạt động trên 1000 dân?",
+      "top1_sim": 0.775,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 26",
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 62"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 11,
+        "keyword": 5,
+        "vector": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D05",
+      "type": "list",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Những địa phương nào có mật độ doanh nghiệp trên 1000 dân thấp nhất cả nước?",
+      "top1_sim": 0.754,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 62",
+        "DoanhNghiepVN_2019.pdf – trang 26"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 11,
+        "keyword": 5,
+        "vector": 4
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D06",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tổng sản phẩm trong nước năm 2018 tăng bao nhiêu phần trăm?",
+      "top1_sim": 0.756,
+      "top1_rerank": null,
+      "retrieval_ms": 21,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 16",
+        "DoanhNghiepVN_2019.pdf – trang 17",
+        "DoanhNghiepVN_2019.pdf – trang 18",
+        "DoanhNghiepVN_2019.pdf – trang 18",
+        "DoanhNghiepVN_2019.pdf – trang 16"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 11,
+        "keyword": 3,
+        "vector": 6
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D07",
+      "type": "paraphrase",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Khu vực doanh nghiệp nhà nước có bao nhiêu doanh nghiệp đang hoạt động có kết quả sản xuất kinh doanh năm 2017?",
+      "top1_sim": 0.743,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 228",
+        "DoanhNghiepVN_2019.pdf – trang 306",
+        "DoanhNghiepVN_2019.pdf – trang 81",
+        "DoanhNghiepVN_2019.pdf – trang 444"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 2,
+        "vector": 9,
+        "keyword": 9
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D08",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Ngành công nghiệp chế biến, chế tạo tăng bao nhiêu phần trăm trong năm 2018?",
+      "top1_sim": 0.676,
+      "top1_rerank": null,
+      "retrieval_ms": 25,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 16",
+        "DoanhNghiepVN_2019.pdf – trang 16",
+        "DoanhNghiepVN_2019.pdf – trang 132",
+        "DoanhNghiepVN_2019.pdf – trang 141",
+        "DoanhNghiepVN_2019.pdf – trang 99"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 9,
+        "keyword": 6,
+        "vector": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D09",
+      "type": "multi",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Doanh nghiệp FDI chiếm bao nhiêu phần trăm số doanh nghiệp có kết quả SXKD, và khu vực nông, lâm nghiệp và thủy sản có bao nhiêu doanh nghiệp đang hoạt động năm 2018?",
+      "top1_sim": 0.673,
+      "top1_rerank": null,
+      "retrieval_ms": 30,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 426",
+        "DoanhNghiepVN_2019.pdf – trang 28",
+        "DoanhNghiepVN_2019.pdf – trang 555",
+        "DoanhNghiepVN_2019.pdf – trang 222"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 17,
+      "pool_via": {
+        "both": 2,
+        "vector": 9,
+        "keyword": 9
+      },
+      "rank": null,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D10",
+      "type": "abbreviation",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Cả nước có bao nhiêu doanh nghiệp đang hoạt động có kết quả SXKD tại thời điểm 31/12/2017?",
+      "top1_sim": 0.788,
+      "top1_rerank": null,
+      "retrieval_ms": 26,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 28",
+        "DoanhNghiepVN_2019.pdf – trang 29",
+        "DoanhNghiepVN_2019.pdf – trang 26",
+        "DoanhNghiepVN_2019.pdf – trang 26"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 8,
+        "keyword": 7,
+        "vector": 5
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D11",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Địa phương nào có thu nhập bình quân một lao động một tháng cao nhất năm 2017 và là bao nhiêu?",
+      "top1_sim": 0.722,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 41",
+        "DoanhNghiepVN_2019.pdf – trang 41",
+        "DoanhNghiepVN_2019.pdf – trang 41",
+        "DoanhNghiepVN_2019.pdf – trang 42",
+        "DoanhNghiepVN_2019.pdf – trang 42"
+      ],
+      "vec_rank": 6,
+      "pool_vec": 6,
+      "pool_hyb": 6,
+      "pool_via": {
+        "both": 12,
+        "keyword": 3,
+        "vector": 5
+      },
+      "rank": 6,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D12",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Địa phương nào có tỷ lệ doanh nghiệp kinh doanh có lãi cao nhất năm 2017?",
+      "top1_sim": 0.701,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 44",
+        "DoanhNghiepVN_2019.pdf – trang 37",
+        "DoanhNghiepVN_2019.pdf – trang 38",
+        "DoanhNghiepVN_2019.pdf – trang 44",
+        "DoanhNghiepVN_2019.pdf – trang 124"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 5,
+        "keyword": 7,
+        "vector": 8
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D13",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Địa phương nào có doanh thu thuần của doanh nghiệp năm 2017 thấp nhất?",
+      "top1_sim": 0.673,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 36",
+        "DoanhNghiepVN_2019.pdf – trang 35",
+        "DoanhNghiepVN_2019.pdf – trang 44",
+        "DoanhNghiepVN_2019.pdf – trang 36",
+        "DoanhNghiepVN_2019.pdf – trang 44"
+      ],
+      "vec_rank": 3,
+      "pool_vec": 3,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 11,
+        "vector": 5,
+        "keyword": 4
+      },
+      "rank": 3,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D14",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tại thời điểm 31/12/2017, tổng số lao động đang làm việc trong các doanh nghiệp có kết quả SXKD là bao nhiêu?",
+      "top1_sim": 0.738,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 30",
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 28",
+        "DoanhNghiepVN_2019.pdf – trang 31",
+        "DoanhNghiepVN_2019.pdf – trang 31"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 7,
+        "keyword": 7,
+        "vector": 6
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D15",
+      "type": "casual",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "doanh nghiệp FDI thu hút khoảng bao nhiêu triệu lao động",
+      "top1_sim": 0.663,
+      "top1_rerank": null,
+      "retrieval_ms": 22,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 32",
+        "DoanhNghiepVN_2019.pdf – trang 32",
+        "DoanhNghiepVN_2019.pdf – trang 40",
+        "DoanhNghiepVN_2019.pdf – trang 33",
+        "DoanhNghiepVN_2019.pdf – trang 31"
+      ],
+      "vec_rank": 5,
+      "pool_vec": 5,
+      "pool_hyb": 3,
+      "pool_via": {
+        "both": 6,
+        "vector": 7,
+        "keyword": 7
+      },
+      "rank": 5,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D16",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tổng nguồn vốn sử dụng cho sản xuất kinh doanh của doanh nghiệp tại thời điểm 31/12/2017 là bao nhiêu?",
+      "top1_sim": 0.648,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 96",
+        "DoanhNghiepVN_2019.pdf – trang 345",
+        "DoanhNghiepVN_2019.pdf – trang 525",
+        "DoanhNghiepVN_2019.pdf – trang 309",
+        "DoanhNghiepVN_2019.pdf – trang 411"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 2,
+      "pool_via": {
+        "vector": 10,
+        "keyword": 10
+      },
+      "rank": null,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D17",
+      "type": "paraphrase",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Khu vực kinh tế nào thu hút nhiều lao động nhất trong các doanh nghiệp?",
+      "top1_sim": 0.736,
+      "top1_rerank": null,
+      "retrieval_ms": 25,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 32",
+        "DoanhNghiepVN_2019.pdf – trang 45",
+        "DoanhNghiepVN_2019.pdf – trang 30",
+        "DoanhNghiepVN_2019.pdf – trang 43",
+        "DoanhNghiepVN_2019.pdf – trang 32"
+      ],
+      "vec_rank": 3,
+      "pool_vec": 3,
+      "pool_hyb": 2,
+      "pool_via": {
+        "both": 14,
+        "keyword": 3,
+        "vector": 3
+      },
+      "rank": 3,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D18",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tổng doanh thu thuần doanh nghiệp tạo ra năm 2017 là bao nhiêu?",
+      "top1_sim": 0.713,
+      "top1_rerank": null,
+      "retrieval_ms": 22,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 44",
+        "DoanhNghiepVN_2019.pdf – trang 35",
+        "DoanhNghiepVN_2019.pdf – trang 35",
+        "DoanhNghiepVN_2019.pdf – trang 44",
+        "DoanhNghiepVN_2019.pdf – trang 66"
+      ],
+      "vec_rank": 1,
+      "pool_vec": 1,
+      "pool_hyb": 1,
+      "pool_via": {
+        "both": 8,
+        "keyword": 6,
+        "vector": 6
+      },
+      "rank": 1,
+      "ctx_hit": true,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D19",
+      "type": "fact",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Thu nhập bình quân một lao động một tháng năm 2017 của toàn bộ khu vực doanh nghiệp là bao nhiêu?",
+      "top1_sim": 0.757,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 41",
+        "DoanhNghiepVN_2019.pdf – trang 41",
+        "DoanhNghiepVN_2019.pdf – trang 42",
+        "DoanhNghiepVN_2019.pdf – trang 42",
+        "DoanhNghiepVN_2019.pdf – trang 41"
+      ],
+      "vec_rank": 6,
+      "pool_vec": 6,
+      "pool_hyb": 3,
+      "pool_via": {
+        "both": 9,
+        "vector": 5,
+        "keyword": 6
+      },
+      "rank": 6,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "D20",
+      "type": "table",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Tốc độ tăng doanh thu thuần của doanh nghiệp năm 2017 so với 2016 cao nhất ở địa phương nào?",
+      "top1_sim": 0.781,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 36",
+        "DoanhNghiepVN_2019.pdf – trang 66",
+        "DoanhNghiepVN_2019.pdf – trang 35",
+        "DoanhNghiepVN_2019.pdf – trang 36",
+        "DoanhNghiepVN_2019.pdf – trang 44"
+      ],
+      "vec_rank": 7,
+      "pool_vec": 7,
+      "pool_hyb": 4,
+      "pool_via": {
+        "both": 14,
+        "keyword": 4,
+        "vector": 2
+      },
+      "rank": 7,
+      "ctx_hit": false,
+      "ctx_purity": 1.0
+    },
+    {
+      "id": "S03",
+      "type": "summary",
+      "source": "DoanhNghiepVN_2019.pdf",
+      "question": "Sách trắng doanh nghiệp đề xuất những giải pháp nào để phát triển doanh nghiệp?",
+      "top1_sim": 0.693,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 4",
+        "DoanhNghiepVN_2019.pdf – trang 4",
+        "DoanhNghiepVN_2019.pdf – trang 4",
+        "DoanhNghiepVN_2019.pdf – trang 57",
+        "DoanhNghiepVN_2019.pdf – trang 57"
+      ]
+    },
+    {
+      "id": "M01",
+      "type": "multi",
+      "source": null,
+      "question": "Tuổi chịu trách nhiệm hình sự thông thường là bao nhiêu, và cả nước có bao nhiêu doanh nghiệp đang hoạt động năm 2018?",
+      "top1_sim": 0.643,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 62",
+        "DoanhNghiepVN_2019.pdf – trang 74",
+        "DoanhNghiepVN_2019.pdf – trang 79",
+        "DoanhNghiepVN_2019.pdf – trang 77"
+      ],
+      "vec_rank": null,
+      "pool_vec": null,
+      "pool_hyb": 6,
+      "pool_via": {
+        "both": 4,
+        "vector": 8,
+        "keyword": 8
+      },
+      "rank": null,
+      "ctx_hit": false
+    },
+    {
+      "id": "M02",
+      "type": "multi",
+      "source": null,
+      "question": "Nghị quyết 28/TW đặt mục tiêu gì cho hệ thống BHXH, còn thời hiệu truy cứu trách nhiệm hình sự với tội phạm nghiêm trọng là bao lâu?",
+      "top1_sim": 0.669,
+      "top1_rerank": null,
+      "retrieval_ms": 28,
+      "n_context": 5,
+      "top_citations": [
+        "baocao_chinhsach_bhxh.pdf – trang 17",
+        "baocao_chinhsach_bhxh.pdf – trang 31",
+        "baocao_chinhsach_bhxh.pdf – trang 30",
+        "baocao_chinhsach_bhxh.pdf – trang 76",
+        "baocao_chinhsach_bhxh.pdf – trang 33"
+      ],
+      "vec_rank": 9,
+      "pool_vec": 9,
+      "pool_hyb": 6,
+      "pool_via": {
+        "both": 9,
+        "vector": 4,
+        "keyword": 7
+      },
+      "rank": 9,
+      "ctx_hit": false
+    },
+    {
+      "id": "O01",
+      "type": "oos",
+      "source": null,
+      "question": "Thủ đô của nước Pháp là gì?",
+      "top1_sim": 0.426,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 98",
+        "DoanhNghiepVN_2019.pdf – trang 149",
+        "DoanhNghiepVN_2019.pdf – trang 86",
+        "DoanhNghiepVN_2019.pdf – trang 113",
+        "DoanhNghiepVN_2019.pdf – trang 116"
+      ]
+    },
+    {
+      "id": "O02",
+      "type": "oos",
+      "source": null,
+      "question": "Cách nấu phở bò ngon tại nhà?",
+      "top1_sim": 0.389,
+      "top1_rerank": null,
+      "retrieval_ms": 24,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 88",
+        "DoanhNghiepVN_2019.pdf – trang 121",
+        "DoanhNghiepVN_2019.pdf – trang 118",
+        "DoanhNghiepVN_2019.pdf – trang 122",
+        "DoanhNghiepVN_2019.pdf – trang 82"
+      ]
+    },
+    {
+      "id": "O03",
+      "type": "oos",
+      "source": null,
+      "question": "Luật Đất đai 2024 quy định thời hạn giao đất nông nghiệp cho hộ gia đình là bao lâu?",
+      "top1_sim": 0.432,
+      "top1_rerank": null,
+      "retrieval_ms": 23,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 56",
+        "DoanhNghiepVN_2019.pdf – trang 202",
+        "DoanhNghiepVN_2019.pdf – trang 111",
+        "DoanhNghiepVN_2019.pdf – trang 302",
+        "DoanhNghiepVN_2019.pdf – trang 15"
+      ]
+    },
+    {
+      "id": "O04",
+      "type": "oos",
+      "source": null,
+      "question": "Thủ tục đăng ký kết hôn cần những giấy tờ gì?",
+      "top1_sim": 0.467,
+      "top1_rerank": null,
+      "retrieval_ms": 21,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 86",
+        "DoanhNghiepVN_2019.pdf – trang 98",
+        "DoanhNghiepVN_2019.pdf – trang 141",
+        "DoanhNghiepVN_2019.pdf – trang 119",
+        "DoanhNghiepVN_2019.pdf – trang 113"
+      ]
+    },
+    {
+      "id": "O05",
+      "type": "oos",
+      "source": null,
+      "question": "YOLOv8 phát hiện đám cháy có độ chính xác mAP bao nhiêu?",
+      "top1_sim": 0.42,
+      "top1_rerank": null,
+      "retrieval_ms": 25,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 238",
+        "DoanhNghiepVN_2019.pdf – trang 354",
+        "DoanhNghiepVN_2019.pdf – trang 237",
+        "DoanhNghiepVN_2019.pdf – trang 216",
+        "DoanhNghiepVN_2019.pdf – trang 504"
+      ]
+    },
+    {
+      "id": "O06",
+      "type": "oos",
+      "source": null,
+      "question": "Cách cài đặt Python trên Windows như thế nào?",
+      "top1_sim": 0.377,
+      "top1_rerank": null,
+      "retrieval_ms": 26,
+      "n_context": 5,
+      "top_citations": [
+        "DoanhNghiepVN_2019.pdf – trang 86",
+        "DoanhNghiepVN_2019.pdf – trang 98",
+        "Criminal_Law_2015.pdf – trang 27",
+        "DoanhNghiepVN_2019.pdf – trang 181",
+        "Criminal_Law_2015.pdf – trang 61"
+      ]
+    }
+  ]
+}
