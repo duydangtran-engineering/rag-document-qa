@@ -1,6 +1,6 @@
 # Tra cứu thông minh dựa trên tài liệu nội bộ thông qua RAG (PBL5)
 
-Trần Duy Đang, lớp 22DT4, Trường Đại học Bách khoa - Đại học Đà Nẵng. GVHD: TS. Hồ Phước Tiến.
+Đồ án môn học PBL5.
 
 Hệ thống hỏi đáp tiếng Việt trên tài liệu PDF/DOCX/TXT. Mỗi câu trả lời có trích dẫn (tên tệp, số trang, mục hoặc Điều luật). Khi tài liệu không có thông tin, hệ thống từ chối thay vì đoán. Phần tìm đoạn liên quan chạy hoàn toàn trên máy. Phần viết câu trả lời dùng Gemini API hoặc mô hình chạy trên máy qua Ollama, nên có thể chạy không cần mạng.
 
@@ -56,7 +56,7 @@ Muốn chạy hoàn toàn trên máy: cài Ollama (https://ollama.com/download),
 
 ## 4. Sử dụng
 
-Thư mục `data/documents/` để trống trong repo. Bỏ các tệp PDF/DOCX/TXT của bạn vào đó rồi nạp:
+Repo không có sẵn tài liệu. Tạo thư mục `data/documents/`, bỏ các tệp PDF/DOCX/TXT của bạn vào đó rồi nạp:
 
 ```powershell
 python ingest.py --reset          # nạp lại từ đầu
